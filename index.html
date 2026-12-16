@@ -49,7 +49,8 @@ a{color:var(--osd)}
 .osd nav a:hover{color:var(--osd);opacity:1}
 .osd .date{color:var(--dim)}
 @keyframes blink{50%{opacity:0}}
-@media (max-width:640px){.osd .date,.osd .sp{display:none}.osd{gap:12px;font-size:1.25rem}.osd nav{gap:12px}}
+.osd .play{white-space:nowrap}
+@media (max-width:640px){.osd .date,.osd .sp,.osd #tc,.osd .rec{display:none}.osd{gap:12px;font-size:1.25rem}.osd nav{gap:12px;min-width:0;overflow-x:auto;white-space:nowrap}}
 </style>
 <div class="scan" aria-hidden="true"></div>
 <div class="vig" aria-hidden="true"></div>
@@ -60,8 +61,8 @@ a{color:var(--osd)}
   <span class="rec" aria-hidden="true">&#9679;</span>
   <span class="date">DEZ 16 1993</span>
   <nav aria-label="Seções">
-    <a href="#fitas">FITAS</a>
-    <a href="#historias">HISTÓRIAS</a>
+    <a href="#categorias">CATEGORIAS</a>
+    <a href="#comunidade">COMUNIDADE</a>
     <a href="#sintonizador">SINTONIZADOR</a>
   </nav>
 </header>
@@ -89,8 +90,50 @@ a{color:var(--osd)}
   <p class="kicker">ARQUIVO DE TRANSMISSÕES PERDIDAS</p>
   <h1 class="logo" id="titulo" data-text="Sinal Fantasma">Sinal Fantasma</h1>
   <p class="lead">Fitas que ninguém devolveu, avisos que nunca saíram do ar e histórias que alguém jurou ter vivido. Analog horror e creepypasta em português. <em>Se a imagem falhar, não ajuste a antena.</em></p>
-  <a class="cta" href="#fitas">ENTRAR NO ARQUIVO</a>
+  <a class="cta" href="#categorias">ENTRAR NO ARQUIVO</a>
   <p class="warn">Todo o conteúdo deste site é ficção original. Nenhuma fita aqui existe. Provavelmente.</p>
+</section>
+
+<style>
+/* Categorias: cada botão filtra as seções que têm o data-cat correspondente */
+.cats{padding:56px max(16px,5vw);border-bottom:1px solid var(--line)}
+.cats-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.cats-head h2{font-family:var(--disp);font-size:clamp(2rem,5vw,3rem);line-height:1;text-transform:uppercase;letter-spacing:.04em}
+.cat-all{font-family:var(--disp);font-size:1.3rem;letter-spacing:.08em;background:transparent;color:var(--dim);border:1px solid var(--line);padding:8px 14px;cursor:pointer}
+.cat-all:hover{color:var(--osd);border-color:var(--osd)}
+.cat-all[aria-pressed="true"]{color:var(--bg);background:var(--osd);border-color:var(--osd)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.cat{text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;background:#0b0e0c;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--line);font-family:var(--body);font-size:.95rem;line-height:1.5;cursor:pointer}
+.cat:hover{background:#101512}
+.cat .code{font-family:var(--disp);font-size:1.2rem;letter-spacing:.1em;color:var(--dim)}
+.cat .name{font-family:var(--disp);font-size:2.1rem;line-height:1;text-transform:uppercase;letter-spacing:.03em}
+.cat .desc{color:var(--dim)}
+.cat[aria-pressed="true"]{border-top-color:var(--red);background:#111613}
+.cat[aria-pressed="true"] .code{color:var(--red)}
+.sec[hidden]{display:none}
+</style>
+<section class="cats" id="categorias" aria-labelledby="h-cats">
+  <div class="cats-head">
+    <h2 id="h-cats">Categorias</h2>
+    <button type="button" class="cat-all" data-filter="todas" aria-pressed="true">VER TUDO</button>
+  </div>
+  <div class="cat-grid">
+    <button type="button" class="cat" data-filter="analog-horror" aria-pressed="false">
+      <span class="code">CAT. A · 4 FITAS</span>
+      <span class="name">Analog horror</span>
+      <span class="desc">Transcrições de fitas VHS e transmissões que nunca deveriam ter ido ao ar.</span>
+    </button>
+    <button type="button" class="cat" data-filter="creepypasta" aria-pressed="false">
+      <span class="code">CAT. B · 3 RELATOS · 7 FICHAS</span>
+      <span class="name">Creepypasta</span>
+      <span class="desc">Contos curtos de terror e fichas das lendas mais famosas da internet.</span>
+    </button>
+    <button type="button" class="cat" data-filter="comunidade" aria-pressed="false">
+      <span class="code">CAT. C · FREQUÊNCIA ABERTA</span>
+      <span class="name">Comunidade</span>
+      <span class="desc">Relatos enviados por quem assiste. Mande o seu.</span>
+    </button>
+  </div>
 </section>
 
 <style>
@@ -117,7 +160,7 @@ a{color:var(--osd)}
 .tape .script .who{color:var(--red);font-weight:700}
 .tape .script .t{color:var(--dim);margin-right:10px;font-variant-numeric:tabular-nums}
 </style>
-<section class="sec" id="fitas" aria-labelledby="h-fitas">
+<section class="sec" id="fitas" data-cat="analog-horror" aria-labelledby="h-fitas">
   <div class="sec-head">
     <span class="no">FITAS 001–004</span>
     <h2 id="h-fitas">Analog horror</h2>
@@ -217,7 +260,7 @@ a{color:var(--osd)}
 .story li::marker{font-family:var(--disp);color:var(--red);font-size:1.3rem}
 .story del{color:var(--dim)}
 </style>
-<section class="sec" id="historias" aria-labelledby="h-hist">
+<section class="sec" id="historias" data-cat="creepypasta" aria-labelledby="h-hist">
   <div class="sec-head">
     <span class="no">RELATOS 01–03</span>
     <h2 id="h-hist">Creepypasta</h2>
@@ -278,6 +321,229 @@ a{color:var(--osd)}
       </article>
 
     </div>
+  </div>
+
+  <style>
+  .fichas-head{margin:88px 0 28px;padding-top:40px;border-top:1px dashed var(--line)}
+  .fichas-head .no{font-family:var(--disp);font-size:1.4rem;color:var(--red);letter-spacing:.1em}
+  .fichas-head h3{font-family:var(--disp);font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1;text-transform:uppercase;letter-spacing:.03em;margin:6px 0 10px}
+  .fichas-head p{margin:0;max-width:60ch;color:var(--dim)}
+  .fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;align-items:start}
+  .ficha{position:relative;border:1px solid var(--line);border-left:3px solid var(--red);background:#0b0e0c;padding:20px 20px 22px}
+  .ficha .carimbo{position:absolute;top:16px;right:14px;transform:rotate(7deg);border:2px solid var(--red);color:var(--red);font-family:var(--disp);font-size:1.05rem;letter-spacing:.1em;line-height:1;padding:4px 8px;opacity:.75}
+  .ficha .num{font-family:var(--disp);font-size:1.2rem;color:var(--dim);letter-spacing:.1em}
+  .ficha h4{font-family:var(--disp);font-size:2.3rem;font-weight:400;line-height:1;text-transform:uppercase;letter-spacing:.03em;margin:4px 0 2px;padding-right:96px}
+  .ficha .aka{margin:0 0 12px;color:var(--dim);font-size:.9rem;font-style:italic}
+  .ameaca{display:flex;align-items:center;gap:6px;margin:0 0 14px;font-family:var(--disp);font-size:1.15rem;letter-spacing:.08em;color:var(--dim)}
+  .ameaca i{display:inline-block;width:18px;height:10px;border:1px solid var(--red)}
+  .ameaca i.on{background:var(--red)}
+  .ameaca b{font-weight:400;color:var(--red);margin-left:4px}
+  .ficha dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .ficha dt{font-family:var(--disp);font-size:1.1rem;letter-spacing:.1em;color:var(--osd);line-height:1}
+  .ficha dd{margin:2px 0 0;font-size:.93rem;line-height:1.6}
+  .fichas-nota{margin:28px 0 0;max-width:70ch;color:var(--dim);font-size:.85rem}
+  </style>
+
+  <div class="fichas-head" id="fichas">
+    <span class="no">FICHAS CP-01–07</span>
+    <h3>Relatórios de caso</h3>
+    <p>As lendas que nasceram na internet e nunca mais saíram dela. Cada ficha reúne de onde a criatura veio, quem a inventou e como ela age nas histórias.</p>
+  </div>
+  <div class="fichas">
+
+    <article class="ficha">
+      <span class="carimbo">CONFIDENCIAL</span>
+      <span class="num">FICHA CP-01</span>
+      <h4>Slenderman</h4>
+      <p class="aka">Também chamado de Slender Man ou "o Homem Esguio"</p>
+      <div class="ameaca" aria-label="Nível de ameaça 5 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>5/5</b></div>
+      <dl>
+        <div><dt>ORIGEM</dt><dd>Fórum Something Awful, em 2009, num concurso de fotos paranormais montadas.</dd></div>
+        <div><dt>CRIADOR</dt><dd>Eric Knudsen, com o apelido "Victor Surge".</dd></div>
+        <div><dt>APARÊNCIA</dt><dd>Muito alto e magro, de terno preto. O rosto é liso, sem olhos, nariz ou boca. Os braços se esticam além do normal, e às vezes aparecem tentáculos nas costas.</dd></div>
+        <div><dt>COMPORTAMENTO</dt><dd>Surge no fundo de fotos, perto de árvores e parquinhos. Segue a vítima em silêncio, um pouco mais perto a cada aparição. Câmeras e gravações falham quando ele está por perto.</dd></div>
+        <div><dt>REGISTROS</dt><dd>Virou série no YouTube com Marble Hornets e jogo com Slender, em 2012.</dd></div>
+      </dl>
+    </article>
+
+    <article class="ficha">
+      <span class="carimbo">CONFIDENCIAL</span>
+      <span class="num">FICHA CP-02</span>
+      <h4>Jeff the Killer</h4>
+      <p class="aka">Também chamado de Jeff, o Assassino, ou Jeffrey Woods</p>
+      <div class="ameaca" aria-label="Nível de ameaça 4 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b>4/5</b></div>
+      <dl>
+        <div><dt>ORIGEM</dt><dd>A foto já circulava em sites japoneses desde 2005. Ganhou o nome "Jeff" no Newgrounds, em 2008. A história famosa saiu na Creepypasta Wiki em 2011.</dd></div>
+        <div><dt>CRIADOR</dt><dd>O personagem é ligado ao usuário Sesseur. A versão de 2011 foi publicada por GameFuelTV.</dd></div>
+        <div><dt>APARÊNCIA</dt><dd>Pele muito branca, cabelo preto e moletom branco. Tem um sorriso marcado no rosto e olhos que nunca fecham.</dd></div>
+        <div><dt>COMPORTAMENTO</dt><dd>Um adolescente que, depois de uma briga com valentões e um acidente, perde a cabeça. Ele age de madrugada e entra no quarto enquanto a vítima dorme.</dd></div>
+        <div><dt>MARCA REGISTRADA</dt><dd>Sussurra "Go to sleep" (vá dormir).</dd></div>
+      </dl>
+    </article>
+
+    <article class="ficha">
+      <span class="carimbo">CONFIDENCIAL</span>
+      <span class="num">FICHA CP-03</span>
+      <h4>Eyeless Jack</h4>
+      <p class="aka">Também chamado de Jack Sem Olhos ou EJ</p>
+      <div class="ameaca" aria-label="Nível de ameaça 4 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b>4/5</b></div>
+      <dl>
+        <div><dt>ORIGEM</dt><dd>Creepypasta Wiki e DeviantArt, entre 2010 e 2012. A data exata é disputada até hoje.</dd></div>
+        <div><dt>CRIADOR</dt><dd>Autoria incerta.</dd></div>
+        <div><dt>APARÊNCIA</dt><dd>Usa uma máscara azul-escura sem olhos, só com dois buracos escuros de onde escorre uma gosma preta. Veste moletom com capuz.</dd></div>
+        <div><dt>COMPORTAMENTO</dt><dd>Visita a vítima enquanto ela dorme. Quem acorda depois da visita descobre que perdeu um rim.</dd></div>
+        <div><dt>REGISTROS</dt><dd>O conto original não explica quem ele é. Por isso, os fãs criaram dezenas de origens diferentes.</dd></div>
+      </dl>
+    </article>
+
+    <article class="ficha">
+      <span class="carimbo">CONFIDENCIAL</span>
+      <span class="num">FICHA CP-04</span>
+      <h4>Laughing Jack</h4>
+      <p class="aka">Também chamado de Jack Risonho ou LJ</p>
+      <div class="ameaca" aria-label="Nível de ameaça 5 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>5/5</b></div>
+      <dl>
+        <div><dt>ORIGEM</dt><dd>DeviantArt, em março de 2013. A história de origem saiu no fim do mesmo ano.</dd></div>
+        <div><dt>CRIADOR</dt><dd>SnuffBomb.</dd></div>
+        <div><dt>APARÊNCIA</dt><dd>Palhaço magro, todo em preto e branco, com nariz de cone e cabelo desgrenhado.</dd></div>
+        <div><dt>COMPORTAMENTO</dt><dd>Aparece como amigo imaginário de crianças solitárias. Começa com brincadeiras e doces, e as brincadeiras vão ficando estranhas. Os adultos não acreditam até ser tarde.</dd></div>
+        <div><dt>MARCA REGISTRADA</dt><dd>Dá para ouvir a risada dele antes de ele aparecer. Na história de origem, ele saiu de uma caixa-surpresa.</dd></div>
+      </dl>
+    </article>
+
+    <article class="ficha">
+      <span class="carimbo">CONFIDENCIAL</span>
+      <span class="num">FICHA CP-05</span>
+      <h4>BEN Drowned</h4>
+      <p class="aka">Também chamado de Ben Afogado ou "o cartucho assombrado"</p>
+      <div class="ameaca" aria-label="Nível de ameaça 3 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3/5</b></div>
+      <dl>
+        <div><dt>ORIGEM</dt><dd>Em 2010, no 4chan e no YouTube. Foi contada em tempo real, com posts e vídeos, como um jogo de realidade alternativa.</dd></div>
+        <div><dt>CRIADOR</dt><dd>Alex Hall, com o apelido "Jadusable".</dd></div>
+        <div><dt>APARÊNCIA</dt><dd>O fantasma de um garoto afogado que aparece dentro de um jogo de videogame, com olhos vermelhos e pretos.</dd></div>
+        <div><dt>COMPORTAMENTO</dt><dd>Assombra um cartucho comprado de um vizinho estranho. Mexe no jogo, apaga saves e, depois, passa a controlar o computador de quem jogou.</dd></div>
+        <div><dt>MARCA REGISTRADA</dt><dd>Uma estátua sem rosto que segue o jogador por todo canto, sem nunca se mexer na frente dele.</dd></div>
+      </dl>
+    </article>
+
+    <article class="ficha">
+      <span class="carimbo">CONFIDENCIAL</span>
+      <span class="num">FICHA CP-06</span>
+      <h4>Smile Dog</h4>
+      <p class="aka">Também chamado de smile.jpg ou Cão Sorridente</p>
+      <div class="ameaca" aria-label="Nível de ameaça 3 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><b>3/5</b></div>
+      <dl>
+        <div><dt>ORIGEM</dt><dd>Fórum /x/ do 4chan, em janeiro de 2008.</dd></div>
+        <div><dt>CRIADOR</dt><dd>Desconhecido.</dd></div>
+        <div><dt>APARÊNCIA</dt><dd>Um husky numa foto escura, com um sorriso de dentes humanos.</dd></div>
+        <div><dt>COMPORTAMENTO</dt><dd>Quem abre a imagem smile.jpg começa a ver o cachorro nos sonhos, toda noite. Ele só deixa a pessoa em paz se ela passar a imagem para outra pessoa.</dd></div>
+        <div><dt>MARCA REGISTRADA</dt><dd>O pedido "espalhe a palavra".</dd></div>
+      </dl>
+    </article>
+
+    <article class="ficha">
+      <span class="carimbo">CONFIDENCIAL</span>
+      <span class="num">FICHA CP-07</span>
+      <h4>The Rake</h4>
+      <p class="aka">Também chamado de O Rastelo</p>
+      <div class="ameaca" aria-label="Nível de ameaça 4 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b>4/5</b></div>
+      <dl>
+        <div><dt>ORIGEM</dt><dd>Fórum /b/ do 4chan, no fim de 2005. Foi criado em grupo: um usuário pediu ideias, e cada um acrescentou um detalhe ao monstro.</dd></div>
+        <div><dt>CRIADOR</dt><dd>Coletivo, com vários usuários anônimos.</dd></div>
+        <div><dt>APARÊNCIA</dt><dd>Criatura pálida e sem pelos, que anda de quatro numa postura torta. Tem garras compridas e olhos vazios.</dd></div>
+        <div><dt>COMPORTAMENTO</dt><dd>Aparece ao pé da cama e fica olhando quem dorme. As histórias inventam relatos "antigos" dele, de séculos atrás.</dd></div>
+        <div><dt>REGISTROS</dt><dd>Chegou a enganar sites de notícia, que trataram a lenda como se fosse verdade.</dd></div>
+      </dl>
+    </article>
+
+  </div>
+  <p class="fichas-nota">Todas essas criaturas são ficção criada por usuários da internet. Os nomes e personagens pertencem a seus autores. As fichas são resumos escritos para este arquivo.</p>
+</section>
+
+<style>
+.com{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:820px){.com{grid-template-columns:minmax(0,1fr)}}
+.com-t{font-family:var(--disp);font-size:2rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px}
+.com-t + *{margin-top:0}
+.mural{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-direction:column;gap:14px}
+.post{border:1px solid var(--line);background:#0b0e0c;padding:18px 20px}
+.post-top{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--disp);font-size:1.2rem;letter-spacing:.08em;color:var(--dim)}
+.post-top b{font-weight:400;color:var(--osd)}
+.post-top span{color:var(--red)}
+.post h4{font-family:var(--disp);font-size:1.8rem;font-weight:400;line-height:1.05;text-transform:uppercase;margin:6px 0 8px}
+.post p{margin:0;color:var(--ink);font-size:.98rem}
+.post.vazio{color:var(--dim);font-style:italic;border-style:dashed}
+.mural .post.vazio:not(:only-child){display:none}
+.regras{margin:0;padding-left:1.4em;color:var(--dim)}
+.regras li{margin-bottom:.6em}
+.regras li::marker{font-family:var(--disp);color:var(--red)}
+.envio{border:1px solid var(--line);background:#0b0e0c;padding:22px}
+.envio h3{font-family:var(--disp);font-size:2rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.envio .hint{margin:0 0 18px;color:var(--dim);font-size:.9rem}
+.envio label{display:block;margin:14px 0 6px;font-family:var(--disp);font-size:1.25rem;letter-spacing:.08em;color:var(--osd)}
+.envio input[type=text],.envio select,.envio textarea{width:100%;padding:10px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-family:var(--body);font-size:1rem}
+.envio textarea{min-height:180px;resize:vertical;line-height:1.6}
+.envio input:focus,.envio select:focus,.envio textarea:focus{border-color:var(--osd);outline:none}
+.envio .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-family:var(--body);font-size:.92rem;letter-spacing:0;color:var(--dim)}
+.envio .check input{accent-color:var(--red);margin-top:4px}
+.envio button{margin-top:20px;padding:12px 22px;font-family:var(--disp);font-size:1.6rem;letter-spacing:.08em;line-height:1;color:var(--bg);background:var(--osd);border:0;cursor:pointer}
+.envio button:hover{background:var(--ink)}
+.envio .status{margin:14px 0 0;min-height:1.5em;font-size:.92rem;color:var(--osd)}
+.envio .status.erro{color:var(--red)}
+</style>
+<section class="sec" id="comunidade" data-cat="comunidade" aria-labelledby="h-com">
+  <div class="sec-head">
+    <span class="no">FREQUÊNCIA ABERTA</span>
+    <h2 id="h-com">Comunidade</h2>
+    <p>O espaço de quem assiste. Mande seu relato, sua fita inventada ou sua teoria. Os ADMs leem tudo, e os melhores entram no mural.</p>
+  </div>
+  <div class="com">
+    <div>
+      <h3 class="com-t">Mural dos ouvintes</h3>
+      <ul class="mural" id="mural">
+        <!--
+          PARA PUBLICAR UM RELATO: copie o modelo abaixo, cole logo depois deste comentário
+          e troque o apelido, a categoria, o título e o texto.
+
+          <li class="post">
+            <div class="post-top"><b>@apelido</b><span>CREEPYPASTA</span><span>DEZ 2026</span></div>
+            <h4>Título do relato</h4>
+            <p>Texto do relato.</p>
+          </li>
+
+          O aviso "nenhum relato publicado" some sozinho quando tiver pelo menos um post.
+        -->
+        <li class="post vazio">Nenhum relato publicado ainda. A frequência está aberta. O seu pode ser o primeiro.</li>
+      </ul>
+
+      <h3 class="com-t">Regras da frequência</h3>
+      <ol class="regras">
+        <li>Só ficção, e escrita por você. Nada copiado de outro site.</li>
+        <li>Terror sim, gore pesado não. Aqui o medo vem do que não aparece.</li>
+        <li>Nada de nomes, endereços ou fotos de pessoas reais.</li>
+        <li>Respeite os outros ouvintes. Quem quebrar as regras sai do ar.</li>
+      </ol>
+    </div>
+
+    <form class="envio" id="envio" novalidate>
+      <h3>Enviar relato</h3>
+      <p class="hint">Escreva aqui e mande para os ADMs avaliarem.</p>
+      <label for="f-nome">APELIDO</label>
+      <input type="text" id="f-nome" maxlength="40" autocomplete="nickname" required>
+      <label for="f-cat">CATEGORIA</label>
+      <select id="f-cat">
+        <option>Creepypasta</option>
+        <option>Analog horror</option>
+        <option>Teoria / outro</option>
+      </select>
+      <label for="f-titulo">TÍTULO</label>
+      <input type="text" id="f-titulo" maxlength="80" required>
+      <label for="f-texto">RELATO</label>
+      <textarea id="f-texto" required></textarea>
+      <label class="check"><input type="checkbox" id="f-ok" required> Confirmo que o texto é ficção e foi escrito por mim.</label>
+      <button type="submit">TRANSMITIR</button>
+      <p class="status" id="f-status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -458,6 +724,54 @@ a{color:var(--osd)}
   document.getElementById('prev').addEventListener('click', function(){ show(ch-1); });
   document.getElementById('next').addEventListener('click', function(){ show(ch+1); });
   show(7);
+
+  /* Categorias */
+  var catSections = Array.prototype.slice.call(document.querySelectorAll('.sec[data-cat]'));
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var CAT_IDS = { 'analog-horror':'fitas', 'creepypasta':'historias', 'comunidade':'comunidade' };
+  function setCat(c, scroll){
+    if(!CAT_IDS[c]) c = 'todas';
+    catSections.forEach(function(s){ s.hidden = (c !== 'todas' && s.getAttribute('data-cat') !== c); });
+    catBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === c ? 'true' : 'false'); });
+    if(scroll && c !== 'todas'){
+      document.getElementById(CAT_IDS[c]).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+    }
+  }
+  catBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setCat(b.getAttribute('data-filter'), true); });
+  });
+  /* Se alguém abrir um link para uma seção escondida (ex.: #fitas), mostra a categoria dela */
+  function fromHash(){
+    var id = location.hash.slice(1), el = id && document.getElementById(id);
+    if(el && el.hidden && el.getAttribute('data-cat')){ setCat(el.getAttribute('data-cat'), false); el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* Envio de relatos da comunidade
+     Coloque aqui o e-mail que vai receber os relatos. Se deixar vazio,
+     o botão copia o relato para a pessoa colar e mandar para os ADMs. */
+  var EMAIL_ENVIO = '';
+  var form = document.getElementById('envio'), st = document.getElementById('f-status');
+  function val(id){ return document.getElementById(id).value.trim(); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    st.className = 'status';
+    var nome = val('f-nome'), cat = val('f-cat'), titulo = val('f-titulo'), texto = val('f-texto');
+    if(!nome || !titulo || !texto){ st.className = 'status erro'; st.textContent = 'Sinal incompleto. Preencha apelido, título e relato.'; return; }
+    if(!document.getElementById('f-ok').checked){ st.className = 'status erro'; st.textContent = 'Marque a confirmação de que o texto é ficção e é seu.'; return; }
+    var corpo = 'Apelido: ' + nome + '\nCategoria: ' + cat + '\nTítulo: ' + titulo + '\n\n' + texto;
+    if(EMAIL_ENVIO){
+      location.href = 'mailto:' + EMAIL_ENVIO + '?subject=' + encodeURIComponent('[Sinal Fantasma] ' + titulo) + '&body=' + encodeURIComponent(corpo);
+      st.textContent = 'Abrindo seu e-mail. É só apertar enviar.';
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(corpo).then(function(){
+        st.textContent = 'Relato copiado. Cole e mande para os ADMs.';
+      }, function(){ st.className = 'status erro'; st.textContent = 'Não deu pra copiar. Selecione o texto e copie na mão.'; });
+    } else {
+      st.className = 'status erro'; st.textContent = 'Não deu pra copiar. Selecione o texto e copie na mão.';
+    }
+  });
 })();
 </script>
 </body>

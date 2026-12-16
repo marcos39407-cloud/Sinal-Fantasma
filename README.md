@@ -8,6 +8,15 @@ Página única em HTML, CSS e JavaScript puro, sem dependências nem build. As f
 
 Abra o `index.html` no navegador.
 
+## Categorias
+
+O site tem três categorias: **Analog horror**, **Creepypasta** e **Comunidade**. Os botões da seção Categorias filtram a página. Cada seção diz a qual categoria pertence pelo atributo `data-cat` (`analog-horror`, `creepypasta` ou `comunidade`).
+
+## Comunidade
+
+- **Publicar um relato no mural:** no `index.html`, procure `PARA PUBLICAR UM RELATO`. Tem um modelo pronto ali. Copie, cole logo abaixo do comentário e troque os textos.
+- **Receber relatos por e-mail:** no final do `index.html`, troque `var EMAIL_ENVIO = '';` pelo e-mail que vai receber os envios. Se ficar vazio, o botão só copia o relato para a pessoa mandar para os ADMs.
+
 ## Publicar no GitHub Pages
 
 1. Envie os arquivos para um repositório no GitHub.
