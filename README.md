@@ -14,7 +14,18 @@ O site tem três categorias: **Analog horror**, **Creepypasta** e **Comunidade**
 
 ## Imagens das fichas
 
-As imagens das fichas ficam na pasta `img/`. Para trocar uma, salve a nova imagem lá com o mesmo nome (por exemplo `img/slenderman.jpg`). A pasta `img` precisa ir junto para o GitHub.
+As imagens das fichas ficam dentro do próprio `index.html` (em base64), então só esse arquivo precisa ir para o GitHub. Para trocar uma imagem, peça para converter a nova e substituir o `src` da ficha.
+
+## Painel do desenvolvedor (adicionar imagens)
+
+O site tem um painel escondido para adicionar imagens sem mexer no código.
+
+1. Abra o site com `#dev` no fim do endereço (ex.: `https://SEU-USUARIO.github.io/NOME-DO-REPO/#dev`). No computador, também abre com Ctrl+Shift+D.
+2. Escolha onde a imagem vai: trocar a imagem principal de uma ficha, adicionar à galeria de uma ficha, colocar numa fita de analog horror ou criar um post no mural.
+3. Escolha a imagem, escreva a legenda e aperte ADICIONAR. Dá pra adicionar várias de uma vez.
+4. Aperte BAIXAR INDEX.HTML e suba esse arquivo no GitHub no lugar do antigo.
+
+O painel não muda o site sozinho. Mesmo que um visitante descubra o `#dev`, ele só consegue baixar uma cópia para o próprio aparelho. Só quem tem acesso ao repositório no GitHub consegue publicar.
 
 ## Comunidade
 
