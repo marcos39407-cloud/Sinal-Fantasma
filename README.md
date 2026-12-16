@@ -12,6 +12,10 @@ Abra o `index.html` no navegador.
 
 O site tem três categorias: **Analog horror**, **Creepypasta** e **Comunidade**. Os botões da seção Categorias filtram a página. Cada seção diz a qual categoria pertence pelo atributo `data-cat` (`analog-horror`, `creepypasta` ou `comunidade`).
 
+## Imagens das fichas
+
+As imagens das fichas ficam na pasta `img/`. Para trocar uma, salve a nova imagem lá com o mesmo nome (por exemplo `img/slenderman.jpg`). A pasta `img` precisa ir junto para o GitHub.
+
 ## Comunidade
 
 - **Publicar um relato no mural:** no `index.html`, procure `PARA PUBLICAR UM RELATO`. Tem um modelo pronto ali. Copie, cole logo abaixo do comentário e troque os textos.
