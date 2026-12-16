@@ -334,9 +334,9 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
   </div>
   <div class="cat-grid">
     <button type="button" class="cat" data-filter="analog-horror" aria-pressed="false">
-      <span class="code">CAT. A · 4 FITAS</span>
+      <span class="code">CAT. A · 6 FICHAS</span>
       <span class="name">Analog horror</span>
-      <span class="desc">Transcrições de fitas VHS e transmissões que nunca deveriam ter ido ao ar.</span>
+      <span class="desc">Fichas das séries de fitas VHS e transmissões que nunca deveriam ter ido ao ar.</span>
     </button>
     <button type="button" class="cat" data-filter="creepypasta" aria-pressed="false">
       <span class="code">CAT. B · 7 FICHAS</span>
@@ -359,6 +359,10 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
 .sec-head p{flex-basis:100%;margin:0;max-width:58ch;color:var(--dim)}
 .tapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
 .tape{border:1px solid var(--line);background:#0b0e0c}
+.evid .sem-sinal{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(0deg,#0d100e 0,#0d100e 2px,#141815 3px,#0d100e 4px),radial-gradient(ellipse at center,#1a201c,#050605)}
+.evid .sem-sinal span{font-family:var(--disp);font-size:clamp(1.6rem,5vw,2.6rem);letter-spacing:.3em;color:var(--dim);text-shadow:2px 0 rgba(255,42,58,.5),-2px 0 rgba(34,255,208,.5)}
+.tapes-vazio{grid-column:1/-1;margin:0;padding:18px 20px;border:1px dashed var(--line);color:var(--dim);font-style:italic}
+.tapes:has(.tape) .tapes-vazio{display:none}
 .tape summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
 .tape h3{overflow-wrap:break-word}
 @media (max-width:640px){.tape summary{grid-template-columns:minmax(0,1fr)}.tape .state{justify-self:start;align-self:start}}
@@ -380,80 +384,244 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
 </style>
 <section class="sec" id="fitas" data-cat="analog-horror" aria-labelledby="h-fitas">
   <div class="sec-head">
-    <span class="no">FITAS 001–004</span>
+    <span class="no">FICHAS AH-01–06</span>
     <h2 id="h-fitas">Analog horror</h2>
-    <p>Quatro gravações recuperadas de emissoras que já fecharam. Abra uma fita para ler a transcrição. As anotações entre colchetes são do arquivista.</p>
+    <p>Fichas das séries de analog horror mais famosas da internet: quem criou, o que contam e como sobreviver a elas. Escolha uma aba. Se a imagem falhar, não ajuste a antena.</p>
   </div>
-  <div class="tapes">
+  <div class="reader">
+    <div class="tabs" role="tablist" aria-label="Fichas de analog horror">
+      <button class="tab" role="tab" id="ah-tab-0" aria-controls="ah0" aria-selected="true"><small>FICHA AH-01</small>The Mandela Catalogue</button>
+      <button class="tab" role="tab" id="ah-tab-1" aria-controls="ah1" aria-selected="false" tabindex="-1"><small>FICHA AH-02</small>The Boiled One Phenomenon</button>
+      <button class="tab" role="tab" id="ah-tab-2" aria-controls="ah2" aria-selected="false" tabindex="-1"><small>FICHA AH-03</small>Happy Meat Farms</button>
+      <button class="tab" role="tab" id="ah-tab-3" aria-controls="ah3" aria-selected="false" tabindex="-1"><small>FICHA AH-04</small>The Walten Files</button>
+      <button class="tab" role="tab" id="ah-tab-4" aria-controls="ah4" aria-selected="false" tabindex="-1"><small>FICHA AH-05</small>FNaF VHS</button>
+      <button class="tab" role="tab" id="ah-tab-5" aria-controls="ah5" aria-selected="false" tabindex="-1"><small>FICHA AH-06</small>The Sonic Tapes</button>
+    </div>
+    <div>
 
-    <details class="tape" id="fita-001">
-      <summary>
-        <span class="label"><b>FITA 001</b><span>1988</span><span>00:01:12</span></span>
-        <h3>Aviso de serviço público nº 6</h3>
-        <span class="state">TRANSCRIÇÃO</span>
-        <p class="sinopse">Um comunicado oficial sobre o que fazer entre duas e quatro da manhã. Estado da fita: regravada várias vezes.</p>
-      </summary>
-      <div class="script">
-        <p class="dir">[Barras de cor. Tom contínuo por quatro segundos.]</p>
-        <p><span class="who">LOCUTOR:</span> Este é um aviso de utilidade pública. Moradores da região metropolitana devem permanecer em casa entre duas e quatro da manhã.</p>
-        <p><span class="who">LOCUTOR:</span> Se alguém bater à sua porta com a voz de um parente, não abra. Pergunte o nome do cachorro. Se a voz acertar, não abra mesmo assim.</p>
-        <p><span class="who">LOCUTOR:</span> Parentes de verdade têm chave.</p>
-        <p class="dir">[O locutor faz uma pausa. Ao fundo, três batidas.]</p>
-        <p><span class="who">LOCUTOR:</span> Obrigado pela atenção. Esta mensagem será repetida até que ninguém mais a escute.</p>
-      </div>
-    </details>
+      <article class="story ficha" role="tabpanel" id="ah0" aria-labelledby="ah-tab-0">
+        <span class="carimbo">CONFIDENCIAL</span>
+        <span class="num">FICHA AH-01</span>
+        <h4>The Mandela Catalogue</h4>
+        <p class="aka">Também chamado de O Catálogo Mandela</p>
+        <figure class="evid">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <figcaption><b>EVIDÊNCIA</b> Imagem ainda não recuperada</figcaption>
+        </figure>
+        <div class="galeria" data-galeria></div>
+        <div class="ameaca" aria-label="Nível de ameaça 5 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>5/5</b></div>
+        <dl>
+          <div><dt>ORIGEM</dt><dd>YouTube, a partir de junho de 2021. O primeiro vídeo se chama "Overthrone".</dd></div>
+          <div><dt>CRIADOR</dt><dd>Alex Kister, que tinha 17 anos e morava em Wisconsin, nos Estados Unidos.</dd></div>
+          <div><dt>FORMATO</dt><dd>Avisos de utilidade pública, gravações caseiras e fitas antigas, muitas com imagens feitas no próprio celular.</dd></div>
+          <div><dt>A AMEAÇA</dt><dd>Os Alternates: criaturas que copiam a aparência de pessoas que você conhece.</dd></div>
+        </dl>
+        <h5>A história</h5>
+        <div class="hist">
+          <p>A série se passa em Mandela County, um condado fictício de Wisconsin. Tudo parece normal, até que a TV local começa a exibir avisos estranhos ensinando a população a reconhecer algo que ninguém sabe explicar.</p>
+          <p>Esse algo são os Alternates. Eles chegam com o rosto e a voz de alguém conhecido: um vizinho, um amigo, um parente. A cópia é quase perfeita, mas sempre tem algum detalhe errado. Um sorriso que vai longe demais, um olhar que não pisca, uma frase que a pessoa nunca diria.</p>
+          <p>O que mais assusta é que eles não atacam como monstros comuns. Eles conversam, insistem e vão desgastando a vítima até ela perder a vontade de lutar. Personagens como Mark Heathcliff descobrem isso tarde demais, quando um amigo, ou algo com o rosto dele, os chama para ir até a casa dele. E, ao fundo de tudo, aparece uma figura que se apresenta como um anjo, mas não é.</p>
+        </div>
+        <h5>Como surgiu</h5>
+        <div class="hist">
+          <p>Alex Kister começou a série em 2021, inspirado em Local 58, a série que deu nome ao gênero analog horror. Fez boa parte das imagens no celular, e os vídeos explodiram no YouTube e no TikTok, com fãs fazendo desenhos, cosplays e teorias. O nome vem do "efeito Mandela", a ideia de que pequenos detalhes da realidade mudam sem ninguém perceber. Anos depois, a série teve os direitos de filme comprados por um grande estúdio de Hollywood.</p>
+        </div>
+        <h5>Como sobreviver</h5>
+        <ul class="sobrev">
+          <li>Se você vir alguém exatamente igual a você, não é você.</li>
+          <li>Parente de verdade tem chave. Não abra a porta para uma voz conhecida de madrugada.</li>
+          <li>Repare nos detalhes do rosto: sorriso largo demais e olhos que não piscam são os primeiros sinais.</li>
+          <li>Não responda quando chamarem o seu nome de um cômodo vazio.</li>
+        </ul>
+        <p class="lore">Dicas baseadas nas próprias histórias e no que os fãs criaram depois. É tudo ficção.</p>
+      </article>
 
-    <details class="tape" id="fita-002">
-      <summary>
-        <span class="label"><b>FITA 002</b><span>1991</span><span>00:03:40</span></span>
-        <h3>Previsão do tempo, Canal 7</h3>
-        <span class="state">TRANSCRIÇÃO</span>
-        <p class="sinopse">Uma previsão comum que sai dos trilhos no meio do mapa. Estado da fita: imagem rasgada no minuto 2.</p>
-      </summary>
-      <div class="script">
-        <p><span class="who">APRESENTADORA:</span> Boa noite. Amanhã teremos céu parcialmente nublado, máxima de 27 graus.</p>
-        <p class="dir">[No mapa, a nuvem sobre a cidade tem o formato de uma mão aberta.]</p>
-        <p><span class="who">APRESENTADORA:</span> Ventos fracos de leste. Umidade relativa em 64 por cento.</p>
-        <p><span class="who">APRESENTADORA:</span> Atenção, moradores da zona sul. Evitem espelhos às 3h12. Não há motivo técnico para isso. Só evitem.</p>
-        <p class="dir">[A apresentadora olha para algo fora do quadro. O sorriso continua depois que o rosto para de se mexer.]</p>
-        <p><span class="who">APRESENTADORA:</span> <i>[voz fora de sincronia]</i> Boa noite. Boa noite. Boa noite. Boa noite.</p>
-      </div>
-    </details>
+      <article class="story ficha" role="tabpanel" id="ah1" aria-labelledby="ah-tab-1" hidden>
+        <span class="carimbo">CONFIDENCIAL</span>
+        <span class="num">FICHA AH-02</span>
+        <h4>The Boiled One Phenomenon</h4>
+        <p class="aka">Também chamado de PHEN-228 ou O Fervido</p>
+        <figure class="evid">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <figcaption><b>EVIDÊNCIA</b> Imagem ainda não recuperada</figcaption>
+        </figure>
+        <div class="galeria" data-galeria></div>
+        <div class="ameaca" aria-label="Nível de ameaça 5 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>5/5</b></div>
+        <dl>
+          <div><dt>ORIGEM</dt><dd>YouTube, em março de 2024.</dd></div>
+          <div><dt>CRIADOR</dt><dd>Doctor Nowhere, nome artístico de Silas Orion.</dd></div>
+          <div><dt>FORMATO</dt><dd>Um curta em estilo documentário, narrado por uma organização secreta que estuda o caso.</dd></div>
+          <div><dt>A AMEAÇA</dt><dd>PHEN-228, uma criatura de rosto vermelho que invade o sinal da TV.</dd></div>
+        </dl>
+        <h5>A história</h5>
+        <div class="hist">
+          <p>Nos anos 90, um canal local da Pensilvânia exibia Tree of Heaven, um programa infantil sobre natureza. O programa acabou de vez em 2001, quando o apresentador morreu.</p>
+          <p>Só que, em 13 de agosto de 2003, o 13º episódio foi ao ar sozinho, num canal que ninguém usava. Começou como um episódio comum. No meio dele, o sinal foi sequestrado por uma criatura de pele vermelha, como se tivesse sido fervida, que encarava a câmera e falava com quem estivesse assistindo. A transmissão ganhou o nome de Broadcast-813, e a criatura, de PHEN-228.</p>
+          <p>Mais de quinhentas pessoas viram. Elas não conseguiam tirar aquele rosto da cabeça e continuavam ouvindo a voz dias depois. Cerca de duas semanas mais tarde, todas ficaram paralisadas, acordadas por dentro mas incapazes de se mexer. No vídeo, o apagão gigante que aconteceu de verdade nos Estados Unidos em 2003 teria sido provocado de propósito, para cortar o sinal antes que mais gente assistisse.</p>
+        </div>
+        <h5>Como surgiu</h5>
+        <div class="hist">
+          <p>Silas Orion conta que, quando fez The Boiled One, nem sabia direito que aquilo era analog horror. O vídeo saiu em março de 2024 e virou febre em poucas semanas, com milhões de visualizações e vídeos de teorias, inclusive do canal The Film Theorists. Parte do segredo é misturar ficção com coisas reais, como o apagão de 2003.</p>
+        </div>
+        <h5>Como sobreviver</h5>
+        <ul class="sobrev">
+          <li>Não olhe direto para o rosto dele. Na história, quem quer ver a gravação usa óculos e protetor de ouvido.</li>
+          <li>Tente não lembrar do rosto. Segundo a lenda, a memória dele é o que o traz de volta.</li>
+          <li>Se a TV mostrar um programa que já foi cancelado, desligue da tomada.</li>
+          <li>Nunca procure um canal vazio no meio da noite.</li>
+        </ul>
+        <p class="lore">Dicas baseadas nas próprias histórias e no que os fãs criaram depois. É tudo ficção.</p>
+      </article>
 
-    <details class="tape" id="fita-003">
-      <summary>
-        <span class="label"><b>FITA 003</b><span>1989</span><span>00:07:25</span></span>
-        <h3>Tio Bento e a hora da soneca</h3>
-        <span class="state">TRANSCRIÇÃO</span>
-        <p class="sinopse">Programa infantil gravado sem plateia visível. Estado da fita: o áudio pesa mais que a imagem.</p>
-      </summary>
-      <div class="script">
-        <p><span class="who">TIO BENTO:</span> Oi, amiguinhos! Hoje o Tio Bento vai ensinar um jogo novo. O Jogo do Escuro!</p>
-        <p><span class="who">TIO BENTO:</span> Primeiro, fechem os olhos. Vamos contar até dez. Fecharam? Eu estou vendo que a Ritinha não fechou. A Ritinha, aí na frente da televisão.</p>
-        <p><span class="who">TIO BENTO:</span> Agora, de olhos fechados, apontem para onde fica a porta do quarto. Muito bem. Agora apontem para onde está quem está olhando vocês.</p>
-        <p class="dir">[Corte seco. A câmera 2 mostra o auditório. As cadeiras estão vazias, todas viradas para a lente.]</p>
-        <p><span class="who">TIO BENTO:</span> Não abram os olhos até a luz da televisão apagar. Mas ela não vai apagar sozinha. Ela nunca apagou.</p>
-      </div>
-    </details>
+      <article class="story ficha" role="tabpanel" id="ah2" aria-labelledby="ah-tab-2" hidden>
+        <span class="carimbo">CONFIDENCIAL</span>
+        <span class="num">FICHA AH-03</span>
+        <h4>Happy Meat Farms</h4>
+        <p class="aka">Também chamado de Fazendas Carne Feliz</p>
+        <figure class="evid">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <figcaption><b>EVIDÊNCIA</b> Imagem ainda não recuperada</figcaption>
+        </figure>
+        <div class="galeria" data-galeria></div>
+        <div class="ameaca" aria-label="Nível de ameaça 4 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b>4/5</b></div>
+        <dl>
+          <div><dt>ORIGEM</dt><dd>YouTube e sites, em 2022.</dd></div>
+          <div><dt>CRIADOR</dt><dd>Anônimo. É um ARG espalhado por vários canais, ligado ao canal SpongeBob Conspiracy.</dd></div>
+          <div><dt>FORMATO</dt><dd>Jogo de realidade alternativa: propagandas, vídeos "vazados" e pistas que os fãs desvendam juntos.</dd></div>
+          <div><dt>A AMEAÇA</dt><dd>MOTHER, uma massa de carne viva escondida dentro da empresa.</dd></div>
+        </dl>
+        <h5>A história</h5>
+        <div class="hist">
+          <p>Por fora, a Happy Meat Farms é a empresa de carne mais simpática do mundo: cores alegres, discurso de cuidado com os animais e promessas de alimentar todo mundo com responsabilidade. Ela até patrocina canais no YouTube.</p>
+          <p>Por dentro, é outra coisa. Vídeos vazados num canal chamado This place is not happy mostram funcionários fazendo experiências com animais da fazenda, que vão se transformando em criaturas que não deveriam existir.</p>
+          <p>No centro de tudo está MOTHER, uma criatura enorme de carne viva escondida no prédio da empresa. O que é tirado dela transforma tudo o que toca. E a empresa não se contenta em mexer com animais: ela também tenta influenciar os criadores de conteúdo que patrocina, por meio de entidades estranhas chamadas Muses.</p>
+        </div>
+        <h5>Como surgiu</h5>
+        <div class="hist">
+          <p>Happy Meat Farms começou em 2022 como um ARG, um jogo em que a história é contada aos poucos, em vários canais e sites, e o público precisa juntar as peças. Ficou famoso quando grandes canais de teoria começaram a investigar ao vivo. É também uma sátira sobre empresas que escondem o que fazem por trás de uma propaganda fofa.</p>
+        </div>
+        <h5>Como sobreviver</h5>
+        <ul class="sobrev">
+          <li>Desconfie de empresa alegre demais.</li>
+          <li>Se o seu canal favorito começar a ser patrocinado por eles, preste atenção no que ele passa a dizer.</li>
+          <li>Não assista aos vídeos vazados sozinho, e nunca de madrugada.</li>
+          <li>Se a carne da geladeira se mexer, ela não é só carne.</li>
+        </ul>
+        <p class="lore">Dicas baseadas nas próprias histórias e no que os fãs criaram depois. É tudo ficção.</p>
+      </article>
 
-    <details class="tape" id="fita-004">
-      <summary>
-        <span class="label"><b>FITA 004</b><span>1999</span><span>00:42:00</span></span>
-        <h3>Câmera 4, estacionamento do subsolo</h3>
-        <span class="state">TRANSCRIÇÃO</span>
-        <p class="sinopse">Registro de segurança sem áudio, anotado quadro a quadro. Estado da fita: gravação cortada sem explicação.</p>
-      </summary>
-      <div class="script">
-        <p><span class="t">02:14:07</span>Subsolo vazio. Lâmpada fluorescente falhando.</p>
-        <p><span class="t">02:14:51</span>Um carro entra. Placa ilegível. Faróis apagados.</p>
-        <p><span class="t">02:15:03</span>O carro para na vaga 31. Ninguém desce.</p>
-        <p><span class="t">02:31:40</span>O vigia desce com a lanterna e bate no vidro. Fala alguma coisa.</p>
-        <p><span class="t">02:31:52</span>O vigia abre a porta do motorista. O carro está vazio.</p>
-        <p><span class="t">02:32:10</span>O vigia olha para a câmera 4 e aponta. Não para a câmera. Para um ponto atrás dela.</p>
-        <p class="dir">[Nota do arquivista: a gravação segue por mais 41 minutos. Ninguém volta a aparecer. As lâmpadas do subsolo se apagam uma a uma, na direção da lente.]</p>
-      </div>
-    </details>
+      <article class="story ficha" role="tabpanel" id="ah3" aria-labelledby="ah-tab-3" hidden>
+        <span class="carimbo">CONFIDENCIAL</span>
+        <span class="num">FICHA AH-04</span>
+        <h4>The Walten Files</h4>
+        <p class="aka">Também chamado de Os Arquivos Walten</p>
+        <figure class="evid">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <figcaption><b>EVIDÊNCIA</b> Imagem ainda não recuperada</figcaption>
+        </figure>
+        <div class="galeria" data-galeria></div>
+        <div class="ameaca" aria-label="Nível de ameaça 4 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b>4/5</b></div>
+        <dl>
+          <div><dt>ORIGEM</dt><dd>YouTube, a partir de abril de 2020.</dd></div>
+          <div><dt>CRIADOR</dt><dd>Martin Walls, animador chileno.</dd></div>
+          <div><dt>FORMATO</dt><dd>Série animada em forma de fitas VHS de uma empresa que fechou, com fotos manipuladas e desenhos.</dd></div>
+          <div><dt>A AMEAÇA</dt><dd>Os animatrônicos da Bunny Smiles, e o segredo que eles carregam.</dd></div>
+        </dl>
+        <h5>A história</h5>
+        <div class="hist">
+          <p>Nos anos 70, os amigos Jack Walten e Felix Kranken tiveram uma ideia nova: um restaurante para crianças com bonecos robôs que cantavam e brincavam. Nasceu a Bunny Smiles Company e a lanchonete Bon's Burgers, com o coelho Bon como mascote.</p>
+          <p>Tudo vai bem até uma tragédia acontecer. Os filhos de Jack morrem num acidente de carro, e quem dirigia era Felix, depois de beber. A partir daí, a empresa e a família afundam em culpa, segredos e acontecimentos que ninguém consegue explicar. No começo dos anos 80, a empresa simplesmente some.</p>
+          <p>Décadas depois, um homem encontra as velhas fitas da Bunny Smiles e começa a assistir. Comerciais alegres, vídeos de treinamento e gravações de bastidores vão revelando, aos poucos, o que aconteceu com quem trabalhava lá e com quem nunca voltou para casa.</p>
+        </div>
+        <h5>Como surgiu</h5>
+        <div class="hist">
+          <p>Martin Walls queria fazer um jogo de fã de Five Nights at Freddy's chamado Bon's Burgers. A ideia mudou e virou The Walten Files, inspirada em FNaF, em Local 58 e em Petscop. O primeiro episódio saiu em abril de 2020, e a série explodiu em 2021, quando grandes canais de teoria começaram a falar dela. Por baixo do terror, ela conta uma história sobre luto, culpa e os estragos que a bebida causa.</p>
+        </div>
+        <h5>Como sobreviver</h5>
+        <ul class="sobrev">
+          <li>Nunca fique sozinho com os animatrônicos depois que o restaurante fechar.</li>
+          <li>Se o coelho sorrir para você fora do palco, saia de perto.</li>
+          <li>Não assista às fitas da Bunny Smiles no escuro.</li>
+          <li>A lição de verdade da série: nunca dirija depois de beber.</li>
+        </ul>
+        <p class="lore">Dicas baseadas nas próprias histórias e no que os fãs criaram depois. É tudo ficção.</p>
+      </article>
 
+      <article class="story ficha" role="tabpanel" id="ah4" aria-labelledby="ah-tab-4" hidden>
+        <span class="carimbo">CONFIDENCIAL</span>
+        <span class="num">FICHA AH-05</span>
+        <h4>FNaF VHS</h4>
+        <p class="aka">Também chamado de Five Nights at Freddy's VHS</p>
+        <figure class="evid">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <figcaption><b>EVIDÊNCIA</b> Imagem ainda não recuperada</figcaption>
+        </figure>
+        <div class="galeria" data-galeria></div>
+        <div class="ameaca" aria-label="Nível de ameaça 4 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><b>4/5</b></div>
+        <dl>
+          <div><dt>ORIGEM</dt><dd>YouTube, a partir de julho de 2019.</dd></div>
+          <div><dt>CRIADOR</dt><dd>A série original é de Squimpus McGrimpus. Depois, dezenas de outros criadores fizeram suas próprias fitas.</dd></div>
+          <div><dt>FORMATO</dt><dd>Fitas VHS feitas por fãs: manuais de treinamento, comerciais e gravações de segurança da pizzaria.</dd></div>
+          <div><dt>A AMEAÇA</dt><dd>Os animatrônicos da Fazbear Entertainment, e quem está por trás deles.</dd></div>
+        </dl>
+        <h5>A história</h5>
+        <div class="hist">
+          <p>As fitas fingem ser material antigo da Fazbear Entertainment, a empresa das pizzarias do jogo Five Nights at Freddy's. Começam inocentes: um manual ensinando funcionários a cuidar dos mascotes robôs, um comercial animado, uma gravação de aniversário.</p>
+          <p>Aos poucos, os detalhes ficam errados. Os robôs olham para a câmera quando não deveriam, as gravações de segurança mostram corredores onde alguém passou e não deveria estar lá, e a empresa parece se esforçar muito para que certas fitas nunca saiam de uma gaveta.</p>
+          <p>A série original reconta a história dos quatro primeiros jogos de FnaF, mas do ponto de vista de quem estava lá dentro, e numa versão própria, separada da história oficial. A família Afton e o que aconteceu com as crianças que sumiram nas pizzarias estão no centro de tudo.</p>
+        </div>
+        <h5>Como surgiu</h5>
+        <div class="hist">
+          <p>Em julho de 2019, Squimpus McGrimpus postou o primeiro vídeo da série, um manual em vídeo da Fazbear Entertainment. A série demorou a estourar, mas viralizou quando áudios dela começaram a circular no TikTok. Ela ajudou a popularizar o analog horror entre os fãs de FNaF e inspirou outras séries, como The Walten Files. Hoje, "FNaF VHS" é praticamente um gênero próprio, com fitas de vários criadores diferentes.</p>
+        </div>
+        <h5>Como sobreviver</h5>
+        <ul class="sobrev">
+          <li>Feche as portas, mas cuide da energia. Se ela acabar, as portas abrem.</li>
+          <li>Fique de olho nas câmeras. Se um robô sumiu do palco, ele está vindo.</li>
+          <li>Não aceite o emprego de vigia noturno, por melhor que pareça o salário.</li>
+          <li>Se uma fita da Fazbear chegar pelo correio, não coloque no videocassete.</li>
+        </ul>
+        <p class="lore">Dicas baseadas nas próprias histórias e no que os fãs criaram depois. É tudo ficção.</p>
+      </article>
+
+      <article class="story ficha" role="tabpanel" id="ah5" aria-labelledby="ah-tab-5" hidden>
+        <span class="carimbo">CONFIDENCIAL</span>
+        <span class="num">FICHA AH-06</span>
+        <h4>The Sonic Tapes</h4>
+        <p class="aka">Também chamado de Shin Sonic ou Shinic</p>
+        <figure class="evid">
+          <div class="sem-sinal" aria-hidden="true"><span>SEM SINAL</span></div>
+          <figcaption><b>EVIDÊNCIA</b> Imagem ainda não recuperada</figcaption>
+        </figure>
+        <div class="galeria" data-galeria></div>
+        <div class="ameaca" aria-label="Nível de ameaça 5 de 5">AMEAÇA <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>5/5</b></div>
+        <dl>
+          <div><dt>ORIGEM</dt><dd>YouTube. O primeiro episódio, "HOUSE FOOTAGE", saiu em julho de 2023.</dd></div>
+          <div><dt>CRIADOR</dt><dd>Evanimas, animador que já fazia paródias bizarras antes da série.</dd></div>
+          <div><dt>FORMATO</dt><dd>Animação de fã que mistura desenho em flash, sprites, imagens reais, computação gráfica e colagens.</dd></div>
+          <div><dt>A AMEAÇA</dt><dd>Shinic, um demônio que roubou a forma do Sonic e cresce a cada vítima.</dd></div>
+        </dl>
+        <h5>A história</h5>
+        <div class="hist">
+          <p>Alguma coisa não está certa com o Sonic. Ele está magro demais, o sorriso está largo demais, e ele fica parado olhando quando deveria estar correndo.</p>
+          <p>Não é o Sonic. É uma entidade demoníaca, chamada pelos fãs de Shinic, que roubou a forma dele. E ela está com fome. Primeiro, ataca os amigos do Sonic. Depois, pessoas comuns.</p>
+          <p>Cada vez que come, Shinic muda de estágio. Começa do tamanho de uma pessoa, rondando casas e espiando pelas janelas, e termina mais alto que as árvores, atravessando florestas e cidades. Quanto maior ele fica, mais distorcido e menos parecido com o Sonic ele é.</p>
+        </div>
+        <h5>Como surgiu</h5>
+        <div class="hist">
+          <p>Evanimas criou a série misturando vários estilos de animação no mesmo vídeo, o que deixa tudo ainda mais desconfortável. O nome Shin Sonic é uma referência a Shin Godzilla, o filme em que o monstro também cresce e muda de forma em estágios. A série virou fenômeno entre os fãs, com teorias, desenhos e até músicas inspiradas no personagem.</p>
+        </div>
+        <h5>Como sobreviver</h5>
+        <ul class="sobrev">
+          <li>O Sonic de verdade nunca fica parado. Se ele estiver só olhando, corra.</li>
+          <li>Quanto mais ele come, mais ele cresce. Não deixe ele chegar ao próximo estágio.</li>
+          <li>Fique longe de florestas. É lá que ele cresce mais rápido.</li>
+          <li>Se ouvir passos rápidos em volta da casa à noite, não abra a janela para ver.</li>
+        </ul>
+        <p class="lore">Dicas baseadas nas próprias histórias e no que os fãs criaram depois. É tudo ficção.</p>
+      </article>
+      <p class="fichas-nota">As séries das fichas foram criadas por artistas da internet. Os nomes e personagens pertencem a seus autores, e as fichas são resumos escritos para este arquivo. Assista às séries nos canais oficiais dos criadores.</p>
+    </div>
   </div>
 </section>
 
@@ -3432,25 +3600,27 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
     }, 17000);
   }
 
-  /* Abas das histórias */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.story'));
-  function selectTab(n, focus){
+  /* Abas das fichas: cada seção (creepypasta e analog horror) tem as suas */
+  Array.prototype.forEach.call(document.querySelectorAll('.reader'), function(leitor){
+    var tabs = Array.prototype.slice.call(leitor.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(leitor.querySelectorAll('.story'));
+    function selectTab(n, focus){
+      tabs.forEach(function(b, i){
+        var on = i === n;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if(focus) tabs[n].focus();
+    }
     tabs.forEach(function(b, i){
-      var on = i === n;
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.tabIndex = on ? 0 : -1;
-      panels[i].hidden = !on;
-    });
-    if(focus) tabs[n].focus();
-  }
-  tabs.forEach(function(b, i){
-    b.addEventListener('click', function(){ selectTab(i, false); });
-    b.addEventListener('keydown', function(e){
-      var n = null;
-      if(e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i+1) % tabs.length;
-      if(e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i-1+tabs.length) % tabs.length;
-      if(n !== null){ e.preventDefault(); selectTab(n, true); }
+      b.addEventListener('click', function(){ selectTab(i, false); });
+      b.addEventListener('keydown', function(e){
+        var n = null;
+        if(e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i+1) % tabs.length;
+        if(e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i-1+tabs.length) % tabs.length;
+        if(n !== null){ e.preventDefault(); selectTab(n, true); }
+      });
     });
   });
 
@@ -3590,9 +3760,9 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
   function opt(group, value, text){ var o = document.createElement('option'); o.value = value; o.textContent = text; group.appendChild(o); }
   function montarAlvos(){
     alvo.innerHTML = '';
-    var g1 = document.createElement('optgroup'); g1.label = 'Fichas de creepypasta';
+    var g1 = document.createElement('optgroup'); g1.label = 'Fichas (creepypasta e analog horror)';
     Array.prototype.forEach.call(document.querySelectorAll('.story.ficha'), function(a){
-      var nome = a.querySelector('h4').textContent;
+      var nome = a.querySelector('.num').textContent.replace('FICHA ', '') + ' ' + a.querySelector('h4').textContent;
       opt(g1, 'ficha-main:' + a.id, nome + ': trocar imagem principal');
       opt(g1, 'ficha-gal:' + a.id, nome + ': adicionar à galeria');
     });
@@ -3604,7 +3774,7 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
     opt(g3, 'mural:mural', 'Novo post no mural');
     var g4 = document.createElement('optgroup'); g4.label = 'TV do sintonizador';
     opt(g4, 'tvlocal:x', 'Vídeo do YouTube num canal');
-    alvo.appendChild(g1); alvo.appendChild(g2); alvo.appendChild(g3); alvo.appendChild(g4);
+    alvo.appendChild(g1); if(g2.children.length) alvo.appendChild(g2); alvo.appendChild(g3); alvo.appendChild(g4);
   }
   function abrirDev(){
     if(!work) work = new DOMParser().parseFromString('<!DOCTYPE html>\n' + SNAP, 'text/html');
