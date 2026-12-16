@@ -22,8 +22,8 @@ Faça isso uma vez só. Enquanto não fizer, o site funciona normal, mas o botã
 
 1. Crie uma conta em supabase.com e um projeto novo. O plano grátis serve.
 2. No projeto, abra **SQL Editor > New query**, cole todo o `supabase.sql` e aperte **Run**.
-3. Abra **Project Settings > API** e copie a **Project URL** e a chave **anon public**.
-4. No `index.html`, procure `var SUPABASE_URL = '';` e `var SUPABASE_KEY = '';` e cole os dois entre as aspas. A chave anon pode ficar no site: quem protege os dados são as regras do `supabase.sql`.
+3. Clique em **Connect** no topo do painel (ou abra **Project Settings > API Keys**) e copie a **Project URL** e a **publishable key** (começa com `sb_publishable_`). Nunca use a chave secret (`sb_secret_`) no site.
+4. No `index.html`, procure `var SUPABASE_URL = '';` e `var SUPABASE_KEY = '';` e cole os dois entre as aspas. A publishable key pode ficar no site: quem protege os dados são as regras do `supabase.sql`.
 5. Em **Authentication > URL Configuration**, coloque o endereço do seu site em **Site URL** e também em **Redirect URLs** (ex.: `https://SEU-USUARIO.github.io/NOME-DO-REPO/`).
 6. Suba o `index.html` no GitHub, entre no site e crie a sua conta.
 7. Volte no SQL Editor e rode a linha que está no fim do `supabase.sql`, com o seu e-mail. Assim você vira **Desenvolvedor**.

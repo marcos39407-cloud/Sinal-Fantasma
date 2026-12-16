@@ -3716,12 +3716,13 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
   });
   /* =====================================================================
      CONTAS, PATENTES, RELATOS, DENÚNCIAS, RÁDIO E TV (Supabase)
-     Cole aqui os dados do seu projeto: Supabase > Project Settings > API.
-     A chave "anon public" pode ficar no site: quem protege os dados
-     são as regras que estão no arquivo supabase.sql.
-     ===================================================================== */
+     Cole aqui os dados do seu projeto (botão Connect no topo do painel do
+     Supabase, ou Project Settings > API Keys).
+     Use a chave PUBLISHABLE (começa com sb_publishable_). Ela pode ficar no
+     site: quem protege os dados são as regras do arquivo supabase.sql.
+     NUNCA cole aqui a chave secret (sb_secret_). */
   var SUPABASE_URL = '';   // ex.: 'https://abcdefgh.supabase.co'
-  var SUPABASE_KEY = '';   // a chave "anon public"
+  var SUPABASE_KEY = '';   // ex.: 'sb_publishable_...'
 
   var sb = null;
   try { if(SUPABASE_URL && SUPABASE_KEY && window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e){ sb = null; }
