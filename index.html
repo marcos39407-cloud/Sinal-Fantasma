@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="carregando">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,6 +32,47 @@ a{color:var(--osd)}
 </style>
 </head>
 <body>
+
+<!-- ===== TELA DE CARREGAMENTO (V2.1) ===== -->
+<style>
+html.carregando,html.carregando body{overflow:hidden}
+.loader{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:#000;overflow:hidden}
+.loader canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.32}
+.loader::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.35) 3px),radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(0,0,0,.8) 100%)}
+.ld-box{position:relative;z-index:1;width:min(640px,100%);text-align:center}
+.ld-osd{display:flex;justify-content:space-between;margin:0 0 28px;font-family:var(--disp);font-size:1.4rem;letter-spacing:.08em;color:var(--osd)}
+.ld-osd .ver{color:var(--red)}
+.logo.ld-logo{margin:0 auto;font-size:clamp(3rem,12vw,4.2rem);max-width:none;text-align:center;white-space:nowrap}
+@media (max-width:520px){.logo.ld-logo{white-space:normal}}
+.ld-logo::before,.ld-logo::after{width:100%;text-align:center}
+.ld-sub{margin:14px 0 36px;font-family:var(--disp);font-size:1.35rem;letter-spacing:.16em;color:var(--red)}
+.ld-btn{padding:14px 28px;font-family:var(--disp);font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.1em;line-height:1;color:var(--bg);background:var(--osd);border:0;cursor:pointer;animation:ld-pisca 1.4s steps(1) infinite}
+.ld-btn:hover,.ld-btn:focus-visible{background:var(--ink);animation:none}
+@keyframes ld-pisca{50%{opacity:.55}}
+.ld-barra{height:30px;padding:4px;border:2px solid var(--osd);background:#000}
+.ld-fill{height:100%;width:0;background:repeating-linear-gradient(to right,var(--osd) 0,var(--osd) 14px,transparent 14px,transparent 18px)}
+.ld-info{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-family:var(--disp);font-size:1.35rem;letter-spacing:.08em;color:var(--ink);text-align:left}
+.ld-info span:last-child{color:var(--osd);font-variant-numeric:tabular-nums}
+.ld-aviso{margin:34px 0 0;font-size:.82rem;color:var(--dim)}
+.loader.sai{animation:ld-desliga .5s ease-in forwards}
+@keyframes ld-desliga{0%{transform:scale(1,1);filter:brightness(1)}55%{transform:scale(1,.006);filter:brightness(3)}100%{transform:scale(0,.006);filter:brightness(4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.loader.sai{animation:none;opacity:0}}
+</style>
+<noscript><style>.loader{display:none!important}html.carregando,html.carregando body{overflow:auto}</style></noscript>
+<div class="loader" id="loader" role="dialog" aria-modal="true" aria-label="Tela de carregamento do Sinal Fantasma">
+  <canvas id="noiseLoad" width="160" height="90" aria-hidden="true"></canvas>
+  <div class="ld-box">
+    <p class="ld-osd"><span>&#9654; CH 03</span><span class="ver">V2.1</span></p>
+    <p class="logo ld-logo" data-text="Sinal Fantasma">Sinal Fantasma</p>
+    <p class="ld-sub">ARQUIVO DE TRANSMISSÕES PERDIDAS</p>
+    <button type="button" class="ld-btn" id="ld-btn">&#9654; INSERIR FITA</button>
+    <div id="ld-carga" hidden>
+      <div class="ld-barra" id="ld-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Carregando o site"><div class="ld-fill" id="ld-fill"></div></div>
+      <div class="ld-info"><span id="ld-msg" aria-live="polite">SINTONIZANDO 476 MHz...</span><span id="ld-pct">0%</span></div>
+    </div>
+    <p class="ld-aviso">Use fones de ouvido. Não ajuste a antena.</p>
+  </div>
+</div>
 
 <style>
 .scan{position:fixed;inset:0;z-index:50;pointer-events:none;
@@ -5318,13 +5359,14 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
 
 <style>
 .foot{padding:56px max(16px,5vw) 72px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+.foot .ver-foot{font-size:1.2rem;color:var(--red);letter-spacing:.1em;vertical-align:middle}
 .foot .big{font-family:var(--disp);font-size:2.4rem;line-height:1;letter-spacing:.05em;text-transform:uppercase}
 .foot p{margin:0;max-width:56ch;color:var(--dim);font-size:.88rem}
 .foot .vis{font-family:var(--disp);font-size:1.4rem;color:var(--red);letter-spacing:.08em}
 </style>
 <footer class="foot">
   <div>
-    <div class="big">Sinal Fantasma</div>
+    <div class="big">Sinal Fantasma <span class="ver-foot">V2.1</span></div>
     <p>Arquivo fictício de analog horror e creepypasta. Textos originais escritos para este site. Qualquer semelhança com transmissões reais é problema da transmissão.</p>
   </div>
   <div class="vis">VISITANTES ONLINE AGORA: 1</div>
@@ -5401,6 +5443,43 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
   /* Cópia do HTML original, usada pelo painel dev para gerar o arquivo novo */
   var SNAP = document.documentElement.outerHTML;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Tela de carregamento (V2.1): botão, barra de 4 segundos e o site abre */
+  (function(){
+    var ld = document.getElementById('loader'); if(!ld) return;
+    var btn = document.getElementById('ld-btn'), carga = document.getElementById('ld-carga'),
+        fill = document.getElementById('ld-fill'), barra = document.getElementById('ld-barra'),
+        pctEl = document.getElementById('ld-pct'), msgEl = document.getElementById('ld-msg');
+    var DURACAO = 4000;
+    var MSGS = ['SINTONIZANDO 476 MHz...', 'RECUPERANDO GRAVAÇÕES...', 'AJUSTANDO O TRACKING...', 'NÃO DESLIGUE A TELA...', 'SINAL ENCONTRADO.'];
+    var ligado = true, cv = document.getElementById('noiseLoad'), cx = cv.getContext('2d'), img = cx.createImageData(cv.width, cv.height);
+    function chiado(){
+      var d = img.data;
+      for(var i = 0; i < d.length; i += 4){ var v = (Math.random() * 255) | 0; d[i] = d[i+1] = v; d[i+2] = Math.min(255, v + 8); d[i+3] = 255; }
+      cx.putImageData(img, 0, 0);
+    }
+    chiado();
+    if(!reduce){ (function loop(){ if(!ligado) return; chiado(); setTimeout(loop, 70); })(); }
+    try { btn.focus({ preventScroll: true }); } catch(e){}
+    btn.addEventListener('click', function(){
+      btn.hidden = true; carga.hidden = false;
+      var inicio = performance.now(), ultimaMsg = -1;
+      function passo(agora){
+        var t = Math.min(1, (agora - inicio) / DURACAO);
+        var p = Math.round(100 * (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2));
+        fill.style.width = p + '%'; pctEl.textContent = p + '%'; barra.setAttribute('aria-valuenow', p);
+        var m = Math.min(MSGS.length - 1, Math.floor(t * MSGS.length));
+        if(m !== ultimaMsg){ ultimaMsg = m; msgEl.textContent = MSGS[m]; }
+        if(t < 1) requestAnimationFrame(passo); else setTimeout(abrir, 250);
+      }
+      requestAnimationFrame(passo);
+    });
+    function abrir(){
+      ld.classList.add('sai');
+      document.documentElement.classList.remove('carregando');
+      setTimeout(function(){ ligado = false; ld.remove(); }, reduce ? 0 : 520);
+    }
+  })();
 
   /* Contador de fita */
   var tc = document.getElementById('tc'), t0 = Date.now();

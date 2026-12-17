@@ -8,6 +8,10 @@ Página única em HTML, CSS e JavaScript puro, sem build. As fontes (VT323 e Cou
 
 Abra o `index.html` no navegador. Só esse arquivo precisa ir para o GitHub. O `supabase.sql` vai para o Supabase, não para o GitHub.
 
+## Tela de carregamento (V2.1)
+
+Toda vez que alguém entra no site, aparece uma tela de chiado com o botão **INSERIR FITA**. Ao clicar, uma barra carrega em 4 segundos e o site abre. Para mudar o tempo, procure `var DURACAO = 4000;` no `index.html` (o valor é em milissegundos). As mensagens da barra ficam logo abaixo, em `var MSGS`.
+
 ## Categorias
 
 O site tem três categorias: **Analog horror**, **Creepypasta** e **Comunidade**. Os botões da seção Categorias filtram a página. Cada seção diz a qual categoria pertence pelo atributo `data-cat` (`analog-horror`, `creepypasta` ou `comunidade`).
