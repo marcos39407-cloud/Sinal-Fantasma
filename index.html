@@ -94,14 +94,12 @@ html.carregando,html.carregando body{overflow:hidden}
 .osd .play,.osd span,.osd nav a{white-space:nowrap}
 .osd nav{gap:16px}
 @media (max-width:1640px){.osd .date,.osd .sp,.osd #tc,.osd .rec{display:none}}
-.osd #radioBtn{margin-left:4px}
 @media (max-width:1240px){
   .osd .date,.osd .sp,.osd #tc,.osd .rec{display:none}
   .osd{flex-wrap:wrap;gap:8px 10px;font-size:1.25rem}
-  .osd #radioBtn{margin-left:auto}
+  .osd .vol{margin-left:auto}
   .osd nav{order:3;flex-basis:100%;margin-left:0;gap:16px;min-width:0;overflow-x:auto;white-space:nowrap}
   html{scroll-padding-top:96px}
-  .radio{top:92px}
 }
 </style>
 <div class="scan" aria-hidden="true"></div>
@@ -116,11 +114,13 @@ html.carregando,html.carregando body{overflow:hidden}
     <a href="#" data-area="">INÍCIO</a>
     <a href="#analog-horror" data-area="analog-horror">ANALOG HORROR</a>
     <a href="#creepypasta" data-area="creepypasta">CREEPYPASTA</a>
-    <a href="#comunidade" data-area="comunidade">COMUNIDADE</a>
     <a href="#sintonizador" data-area="sintonizador">SINTONIZADOR</a>
   </nav>
-  <button type="button" class="osd-btn" id="radioBtn" aria-label="Rádio Fantasma" title="Rádio Fantasma">&#9835;</button>
-  <button type="button" class="osd-btn" id="contaBtn">ENTRAR</button>
+  <div class="vol" role="group" aria-label="Som ambiente">
+    <button type="button" class="osd-btn" id="volMenos" aria-label="Abaixar o som">&minus;</button>
+    <span class="vol-n" id="volN" aria-live="polite">VOL 5</span>
+    <button type="button" class="osd-btn" id="volMais" aria-label="Aumentar o som">+</button>
+  </div>
 </header>
 
 <style>
@@ -128,6 +128,11 @@ html.carregando,html.carregando body{overflow:hidden}
 .osd .osd-btn{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--ink);font-family:var(--disp);font-size:1.25rem;letter-spacing:.06em;line-height:1;padding:5px 10px;cursor:pointer;white-space:nowrap;max-width:14ch;overflow:hidden;text-overflow:ellipsis}
 .osd .osd-btn:hover{border-color:var(--osd);color:var(--osd)}
 .osd .osd-btn.on{border-color:var(--osd);color:var(--osd)}
+/* Som ambiente: botões de abaixar e aumentar */
+.osd .vol{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.osd .vol .osd-btn{width:34px;height:30px;padding:0;text-align:center;font-size:1.5rem}
+.osd .vol-n{min-width:5.2ch;text-align:center;color:var(--ink)}
+.osd .vol-n.mudo{color:var(--red)}
 .pat{display:inline-block;font-family:var(--disp);font-size:1rem;letter-spacing:.08em;line-height:1;padding:3px 6px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap}
 .pat.pat-membro{color:var(--dim)}
 .pat.pat-veterano{color:var(--osd)}
@@ -230,100 +235,11 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
 .tv-dev p{margin:4px 0 0;color:var(--dim);font-size:.82rem}
 </style>
 
-<dialog class="caixa" id="contaDlg" aria-labelledby="contaTit">
-  <div class="topo"><h2 id="contaTit">SUA CONTA</h2><button type="button" class="x" data-fechar aria-label="Fechar">X</button></div>
 
-  <div id="v-off" hidden>
-    <p>As contas ainda não foram ligadas neste site. O desenvolvedor precisa configurar o Supabase (o passo a passo está no README).</p>
-  </div>
 
-  <div id="v-login" hidden>
-    <div class="modo">
-      <button type="button" id="m-entrar" aria-pressed="true">ENTRAR</button>
-      <button type="button" id="m-criar" aria-pressed="false">CRIAR CONTA</button>
-    </div>
-    <form id="l-form" novalidate>
-      <label for="l-email">E-MAIL</label>
-      <input type="email" id="l-email" autocomplete="email" required>
-      <label for="l-senha">SENHA</label>
-      <input type="password" id="l-senha" autocomplete="current-password" minlength="6" required>
-      <div id="l-regras" hidden>
-        <label class="check"><input type="checkbox" id="l-aceito"><span>Li e aceito as <a href="#regras" data-fechar>regras da frequência</a>.</span></label>
-      </div>
-      <div class="bt-linha"><button type="submit" class="bt cheio" id="l-enviar">ENTRAR</button></div>
-    </form>
-    <div class="bt-linha"><button type="button" class="bt" id="l-google">ENTRAR COM GOOGLE</button></div>
-    <p style="margin-top:12px"><button type="button" class="lnk" id="l-esqueci">Esqueci a senha</button></p>
-    <p>Ao entrar com o Google, você também aceita as regras da frequência.</p>
-    <p class="st" id="l-st" aria-live="polite"></p>
-  </div>
 
-  <div id="v-perfil" hidden>
-    <div class="perfil-topo">
-      <img class="ava big" id="p-ava" alt="Sua foto de perfil">
-      <div><b id="p-nome">SEM APELIDO</b><span id="p-pat"></span></div>
-    </div>
-    <p class="st erro" id="p-ban" hidden>Sua conta foi banida. Você não pode postar nem denunciar.</p>
-    <form id="p-form" novalidate>
-      <label for="p-apelido">APELIDO</label>
-      <input type="text" id="p-apelido" maxlength="24" placeholder="3 a 24: letras, números, _ ou ." autocomplete="nickname">
-      <label for="p-foto">FOTO DE PERFIL</label>
-      <input type="file" id="p-foto" accept="image/*">
-      <div class="bt-linha"><button type="submit" class="bt cheio">SALVAR PERFIL</button></div>
-    </form>
-    <p class="st" id="p-st" aria-live="polite"></p>
-    <label>MEUS RELATOS</label>
-    <ul class="lista-mini" id="p-relatos"></ul>
-    <div class="bt-linha"><button type="button" class="bt perigo" id="p-sair">SAIR DA CONTA</button></div>
-  </div>
 
-  <div id="v-senha" hidden>
-    <p>Escolha uma senha nova para a sua conta.</p>
-    <form id="n-form" novalidate>
-      <label for="n-senha">NOVA SENHA</label>
-      <input type="password" id="n-senha" autocomplete="new-password" minlength="6">
-      <div class="bt-linha"><button type="submit" class="bt cheio">SALVAR SENHA</button></div>
-    </form>
-    <p class="st" id="n-st" aria-live="polite"></p>
-  </div>
-</dialog>
 
-<dialog class="caixa" id="denDlg" aria-labelledby="denTit">
-  <div class="topo"><h2 id="denTit">DENUNCIAR</h2><button type="button" class="x" data-fechar aria-label="Fechar">X</button></div>
-  <p id="den-alvo"></p>
-  <form id="den-form" novalidate>
-    <label for="den-regra">QUAL REGRA FOI QUEBRADA?</label>
-    <select id="den-regra"></select>
-    <label for="den-det">DETALHES (OPCIONAL)</label>
-    <textarea id="den-det" maxlength="500"></textarea>
-    <div class="bt-linha"><button type="submit" class="bt perigo cheio">ENVIAR DENÚNCIA</button></div>
-  </form>
-  <p class="st" id="den-st" aria-live="polite"></p>
-</dialog>
-
-<aside class="radio" id="radio" hidden aria-label="Rádio Fantasma">
-  <h2>RÁDIO FANTASMA</h2>
-  <div class="agora" id="r-agora">Nenhuma faixa tocando<small>Escolha uma música abaixo</small></div>
-  <div class="ctr">
-    <button type="button" id="r-ant" aria-label="Faixa anterior">&#9198;</button>
-    <button type="button" id="r-play" aria-label="Tocar">&#9654;</button>
-    <button type="button" id="r-prox" aria-label="Próxima faixa">&#9197;</button>
-    <input type="range" id="r-vol" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
-  </div>
-  <ul class="faixas" id="r-lista"></ul>
-  <div class="radio-adm" id="r-adm" hidden>
-    <label for="r-titulo">TÍTULO DA MÚSICA</label>
-    <input type="text" id="r-titulo" maxlength="80">
-    <label for="r-artista">ARTISTA</label>
-    <input type="text" id="r-artista" maxlength="80">
-    <label for="r-arq">ARQUIVO DE ÁUDIO (ATÉ 20 MB)</label>
-    <input type="file" id="r-arq" accept="audio/*">
-    <div class="bt-linha"><button type="button" class="bt cheio" id="r-add">ADICIONAR À RÁDIO</button></div>
-    <p>Use só músicas que vocês têm direito de usar: feitas por vocês ou liberadas pelo autor.</p>
-    <p class="st" id="r-st" aria-live="polite"></p>
-  </div>
-  <audio id="r-audio" preload="none"></audio>
-</aside>
 
 
 <style>
@@ -398,13 +314,8 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
       <span class="name">Creepypasta</span>
       <span class="desc">Fichas das lendas mais famosas da internet, com a história de cada uma.</span>
     </button>
-    <button type="button" class="cat" data-filter="comunidade">
-      <span class="code">CAT. C · FREQUÊNCIA ABERTA</span>
-      <span class="name">Comunidade</span>
-      <span class="desc">Relatos enviados por quem assiste. Mande o seu.</span>
-    </button>
     <button type="button" class="cat" data-filter="sintonizador">
-      <span class="code">CAT. D · CANAIS 00–99</span>
+      <span class="code">CAT. C · CANAIS 00–99</span>
       <span class="name">Sintonizador</span>
       <span class="desc">Gire o botão da TV e procure os canais com sinal. Alguns têm vídeo.</span>
     </button>
@@ -12016,117 +11927,7 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
 
 </section>
 
-<style>
-.com{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
-@media (max-width:820px){.com{grid-template-columns:minmax(0,1fr)}}
-.com-t{font-family:var(--disp);font-size:2rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px}
-.com-t + *{margin-top:0}
-.mural{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-direction:column;gap:14px}
-.post{border:1px solid var(--line);background:#0b0e0c;padding:18px 20px}
-.post-top{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--disp);font-size:1.2rem;letter-spacing:.08em;color:var(--dim)}
-.post-top b{font-weight:400;color:var(--osd)}
-.post-top span{color:var(--red)}
-.post h4{font-family:var(--disp);font-size:1.8rem;font-weight:400;line-height:1.05;text-transform:uppercase;margin:6px 0 8px}
-.post p{margin:0;color:var(--ink);font-size:.98rem}
-.post.vazio{color:var(--dim);font-style:italic;border-style:dashed}
-.mural .post.vazio:not(:only-child){display:none}
-.regras{margin:0;padding-left:1.4em;color:var(--dim)}
-.regras li{margin-bottom:.6em}
-.regras-pena{margin:14px 0 0;color:var(--dim);font-size:.88rem}
-.regras li::marker{font-family:var(--disp);color:var(--red)}
-.envio{border:1px solid var(--line);background:#0b0e0c;padding:22px}
-.envio h3{font-family:var(--disp);font-size:2rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.envio .hint{margin:0 0 18px;color:var(--dim);font-size:.9rem}
-.envio label{display:block;margin:14px 0 6px;font-family:var(--disp);font-size:1.25rem;letter-spacing:.08em;color:var(--osd)}
-.envio input[type=text],.envio select,.envio textarea{width:100%;padding:10px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-family:var(--body);font-size:1rem}
-.envio textarea{min-height:180px;resize:vertical;line-height:1.6}
-.envio input:focus,.envio select:focus,.envio textarea:focus{border-color:var(--osd);outline:none}
-.envio .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-family:var(--body);font-size:.92rem;letter-spacing:0;color:var(--dim)}
-.envio .check input{accent-color:var(--red);margin-top:4px}
-.envio button{margin-top:20px;padding:12px 22px;font-family:var(--disp);font-size:1.6rem;letter-spacing:.08em;line-height:1;color:var(--bg);background:var(--osd);border:0;cursor:pointer}
-.envio button:hover{background:var(--ink)}
-.envio .status{margin:14px 0 0;min-height:1.5em;font-size:.92rem;color:var(--osd)}
-.envio .status.erro{color:var(--red)}
-</style>
-<section class="sec" id="comunidade" data-cat="comunidade" aria-labelledby="h-com">
-  <div class="sec-head">
-    <span class="no">FREQUÊNCIA ABERTA</span>
-    <h2 id="h-com">Comunidade</h2>
-    <p>O espaço de quem assiste. Mande seu relato, sua fita inventada ou sua teoria. Os ADMs leem tudo, e os melhores entram no mural.</p>
-  </div>
-  <div class="com">
-    <div>
-      <h3 class="com-t">Mural dos ouvintes</h3>
-      <ul class="mural" id="mural">
-        <!--
-          PARA PUBLICAR UM RELATO: copie o modelo abaixo, cole logo depois deste comentário
-          e troque o apelido, a categoria, o título e o texto.
 
-          <li class="post">
-            <div class="post-top"><b>@apelido</b><span>CREEPYPASTA</span><span>DEZ 2026</span></div>
-            <h4>Título do relato</h4>
-            <p>Texto do relato.</p>
-          </li>
-
-          O aviso "nenhum relato publicado" some sozinho quando tiver pelo menos um post.
-        -->
-        <li class="post vazio">Nenhum relato publicado ainda. A frequência está aberta. O seu pode ser o primeiro.</li>
-      </ul>
-
-      <h3 class="com-t">Regras da frequência</h3>
-      <ol class="regras" id="regras">
-        <li><b>Só ficção, escrita por você.</b> Nada copiado de outro site.</li>
-        <li><b>Terror sim, gore pesado não.</b> Aqui o medo vem do que não aparece.</li>
-        <li><b>Nada de pessoas reais.</b> Sem nomes, endereços ou fotos de gente de verdade.</li>
-        <li><b>Respeito com os ouvintes.</b> Sem ofensas, preconceito ou ataques.</li>
-        <li><b>Sem spam.</b> Nada de propaganda, correntes ou links suspeitos.</li>
-        <li><b>Nada de conteúdo sexual.</b> Este arquivo é de terror, não disso.</li>
-      </ol>
-      <p class="regras-pena">Quem quebrar uma regra pode ser denunciado pelo botão DENUNCIAR do post. Os ADMs podem apagar o relato e banir a conta.</p>
-    </div>
-
-    <form class="envio" id="envio" novalidate>
-      <h3>Enviar relato</h3>
-      <p class="hint" id="f-quem">Escreva aqui e mande para os ADMs avaliarem.</p>
-      <label for="f-nome">APELIDO</label>
-      <input type="text" id="f-nome" maxlength="40" autocomplete="nickname" required>
-      <label for="f-cat">CATEGORIA</label>
-      <select id="f-cat">
-        <option>Creepypasta</option>
-        <option>Analog horror</option>
-        <option>Teoria / outro</option>
-      </select>
-      <label for="f-titulo">TÍTULO</label>
-      <input type="text" id="f-titulo" maxlength="80" required>
-      <label for="f-texto">RELATO</label>
-      <textarea id="f-texto" required></textarea>
-      <div id="f-imgbox" hidden>
-        <label for="f-img">IMAGEM (OPCIONAL)</label>
-        <input type="file" id="f-img" accept="image/*">
-      </div>
-      <label class="check"><input type="checkbox" id="f-ok" required> Confirmo que o texto é ficção e foi escrito por mim.</label>
-      <button type="submit">TRANSMITIR</button>
-      <p class="status" id="f-status" aria-live="polite"></p>
-    </form>
-  </div>
-
-  <div class="mod" id="mod" hidden>
-    <h3>Painel de moderação</h3>
-    <p id="mod-quem">Só ADM e desenvolvedor veem este painel.</p>
-    <div class="mod-abas">
-      <button type="button" class="bt cheio" data-aba="fila">FILA <span id="c-fila"></span></button>
-      <button type="button" class="bt" data-aba="den">DENÚNCIAS <span id="c-den"></span></button>
-      <button type="button" class="bt" data-aba="mem">MEMBROS E PATENTES</button>
-    </div>
-    <div id="aba-fila"></div>
-    <div id="aba-den" hidden></div>
-    <div id="aba-mem" hidden>
-      <input type="text" id="mem-busca" placeholder="Buscar por apelido" aria-label="Buscar membro por apelido">
-      <div id="mem-lista" style="margin-top:12px"></div>
-    </div>
-    <p class="st" id="mod-st" aria-live="polite"></p>
-  </div>
-</section>
 
 <style>
 .tuner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -12178,17 +11979,6 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
         <h3>Canais com vídeo</h3>
         <ul class="log" id="tvLista"></ul>
       </div>
-      <div class="tv-dev" id="tvDev" hidden>
-        <h4>CONTROLE DA TV · ADM E DESENVOLVEDOR</h4>
-        <label for="tv-canal">CANAL (00 A 99)</label>
-        <input type="number" id="tv-canal" min="0" max="99" inputmode="numeric">
-        <label for="tv-titulo">TÍTULO</label>
-        <input type="text" id="tv-titulo" maxlength="80">
-        <label for="tv-link">LINK DO YOUTUBE</label>
-        <input type="text" id="tv-link" placeholder="https://youtu.be/...">
-        <label for="tv-arq">OU ARQUIVO DE VÍDEO (MP4, ATÉ 50 MB)</label>
-        <input type="file" id="tv-arq" accept="video/mp4,video/webm">
-        <div class="bt-linha"><button type="button" class="bt cheio" id="tv-por">COLOCAR NO AR</button></div>
         <p>Os canais 00, 13, 27, 47, 66 e 99 são das mensagens secretas e não recebem vídeo.</p>
         <p class="st" id="tv-st" aria-live="polite"></p>
       </div>
@@ -12276,12 +12066,108 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
 </aside>
 
 <script type="application/json" id="tvLocal">[]</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   /* Cópia do HTML original, usada pelo painel dev para gerar o arquivo novo */
   var SNAP = document.documentElement.outerHTML;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Música ambiente (V2.2): um zumbido desconfortável gerado pelo próprio navegador.
+     Não usa arquivo de áudio nenhum. Começa depois da tela de carregamento. */
+  var Ambiente = (function(){
+    var ctx = null, mestre = null, nivel = 5, tocando = false;
+    try { var salvo = parseInt(localStorage.getItem('sf-vol'), 10); if(salvo >= 0 && salvo <= 10) nivel = salvo; } catch(e){}
+    var volN = document.getElementById('volN');
+    function ganho(){ return Math.pow(nivel / 10, 2) * 0.55; }
+    function mostrar(){
+      if(!volN) return;
+      volN.textContent = nivel ? 'VOL ' + nivel : 'MUDO';
+      volN.classList.toggle('mudo', !nivel);
+    }
+    function aplicar(){
+      if(ctx && mestre) mestre.gain.setTargetAtTime(tocando ? ganho() : 0, ctx.currentTime, 0.25);
+      try { localStorage.setItem('sf-vol', String(nivel)); } catch(e){}
+      mostrar();
+    }
+    function preparar(){
+      if(ctx) return;
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      try { ctx = new AC(); } catch(e){ ctx = null; return; }
+      if(ctx.state === 'suspended') ctx.resume();
+      mestre = ctx.createGain(); mestre.gain.value = 0; mestre.connect(ctx.destination);
+      var t = ctx.currentTime;
+      // Filtro que "respira" devagar
+      var filtro = ctx.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 420; filtro.Q.value = 6;
+      filtro.connect(mestre);
+      var lfo = ctx.createOscillator(), lfoG = ctx.createGain(); lfo.frequency.value = 0.045; lfoG.gain.value = 260;
+      lfo.connect(lfoG); lfoG.connect(filtro.frequency); lfo.start(t);
+      // Zumbido grave com notas que brigam entre si (trítono e semitom)
+      [[55, 'sawtooth', .16], [55.6, 'sawtooth', .14], [77.8, 'triangle', .12], [58.3, 'sine', .2], [27.5, 'sine', .3]].forEach(function(n){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = n[1]; o.frequency.value = n[0]; g.gain.value = n[2];
+        var tr = ctx.createOscillator(), trG = ctx.createGain();
+        tr.frequency.value = 0.07 + Math.random() * 0.12; trG.gain.value = n[2] * 0.6;
+        tr.connect(trG); trG.connect(g.gain); tr.start(t);
+        o.connect(g); g.connect(filtro); o.start(t);
+      });
+      // Chiado de fita
+      var tam = ctx.sampleRate * 4, buf = ctx.createBuffer(1, tam, ctx.sampleRate), d = buf.getChannelData(0), ult = 0;
+      for(var i = 0; i < tam; i++){ var w = Math.random() * 2 - 1; ult = (ult + 0.02 * w) / 1.02; d[i] = ult * 3.5; }
+      var ruido = ctx.createBufferSource(); ruido.buffer = buf; ruido.loop = true;
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 0.7;
+      var rG = ctx.createGain(); rG.gain.value = 0.09;
+      ruido.connect(bp); bp.connect(rG); rG.connect(mestre); ruido.start(t);
+      // De vez em quando, um apito agudo que entorta e some
+      function apito(){
+        if(!ctx) return;
+        var agora = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        var base = [1244, 1318, 1864, 2093][Math.floor(Math.random() * 4)];
+        o.type = 'sine'; o.frequency.setValueAtTime(base, agora);
+        o.frequency.linearRampToValueAtTime(base * (Math.random() < .5 ? 0.94 : 1.06), agora + 7);
+        g.gain.setValueAtTime(0, agora); g.gain.linearRampToValueAtTime(0.018, agora + 3); g.gain.linearRampToValueAtTime(0, agora + 7);
+        o.connect(g); g.connect(mestre); o.start(agora); o.stop(agora + 7.2);
+        setTimeout(apito, 9000 + Math.random() * 14000);
+      }
+      setTimeout(apito, 6000);
+      // Batida grave e lenta, como um coração distante
+      function batida(){
+        if(!ctx) return;
+        var agora = ctx.currentTime;
+        [0, 0.32].forEach(function(dt){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(62, agora + dt); o.frequency.exponentialRampToValueAtTime(34, agora + dt + 0.4);
+          g.gain.setValueAtTime(0, agora + dt); g.gain.linearRampToValueAtTime(0.32, agora + dt + 0.02); g.gain.exponentialRampToValueAtTime(0.001, agora + dt + 0.5);
+          o.connect(g); g.connect(mestre); o.start(agora + dt); o.stop(agora + dt + 0.6);
+        });
+        setTimeout(batida, 4200 + Math.random() * 3000);
+      }
+      setTimeout(batida, 2500);
+    }
+    function tocar(){
+      preparar(); if(!ctx) return;
+      if(ctx.state === 'suspended') ctx.resume();
+      tocando = true;
+      mestre.gain.cancelScheduledValues(ctx.currentTime);
+      mestre.gain.setValueAtTime(0, ctx.currentTime);
+      mestre.gain.linearRampToValueAtTime(ganho(), ctx.currentTime + 4);
+      mostrar();
+    }
+    function mudar(delta){
+      nivel = Math.max(0, Math.min(10, nivel + delta));
+      if(ctx && ctx.state === 'suspended') ctx.resume();
+      aplicar();
+    }
+    var menos = document.getElementById('volMenos'), mais = document.getElementById('volMais');
+    if(menos) menos.addEventListener('click', function(){ mudar(-1); });
+    if(mais) mais.addEventListener('click', function(){ if(!tocando) tocar(); mudar(1); });
+    // Pausa quando a aba fica escondida e volta quando aparece
+    document.addEventListener('visibilitychange', function(){
+      if(!ctx) return;
+      if(document.hidden) ctx.suspend(); else if(tocando) ctx.resume();
+    });
+    mostrar();
+    return { preparar: preparar, tocar: tocar };
+  })();
 
   /* Tela de carregamento (V2.1): botão, barra de 4 segundos e o site abre */
   (function(){
@@ -12295,6 +12181,7 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
     makeNoise(document.getElementById('noiseLoad'), function(){ return 1; });
     try { btn.focus({ preventScroll: true }); } catch(e){}
     btn.addEventListener('click', function(){
+      Ambiente.preparar();
       btn.hidden = true; carga.hidden = false;
       var inicio = performance.now(), ultimaMsg = -1;
       function passo(agora){
@@ -12308,6 +12195,7 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
       requestAnimationFrame(passo);
     });
     function abrir(){
+      Ambiente.tocar();
       ld.classList.add('sai');
       document.documentElement.classList.remove('carregando');
       setTimeout(function(){ ligado = false; ld.remove(); }, reduce ? 0 : 520);
@@ -12469,11 +12357,11 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
   show(7);
 
   /* Áreas separadas: o início mostra só o logo e os cartões.
-     Cada área (analog horror, creepypasta, comunidade, sintonizador) abre sozinha. */
+     Cada área (analog horror, creepypasta, sintonizador) abre sozinha. */
   var hero = document.querySelector('.hero'), catsSec = document.getElementById('categorias'),
       voltarBar = document.getElementById('voltarBar'), voltarNome = document.getElementById('voltarNome');
   var areaSecs = Array.prototype.slice.call(document.querySelectorAll('.sec[data-cat]'));
-  var NOMES = { 'analog-horror': 'ANALOG HORROR', 'creepypasta': 'CREEPYPASTA', 'comunidade': 'COMUNIDADE', 'sintonizador': 'SINTONIZADOR' };
+  var NOMES = { 'analog-horror': 'ANALOG HORROR', 'creepypasta': 'CREEPYPASTA', 'sintonizador': 'SINTONIZADOR' };
   /* Descobre a área a partir do endereço (#analog-horror, #fitas, #regras...) */
   function areaDoHash(){
     var id = decodeURIComponent(location.hash.slice(1));
@@ -12500,33 +12388,6 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
   window.addEventListener('hashchange', mostrarArea);
   mostrarArea();
 
-  /* Envio de relatos da comunidade
-     Coloque aqui o e-mail que vai receber os relatos. Se deixar vazio,
-     o botão copia o relato para a pessoa colar e mandar para os ADMs. */
-  var EMAIL_ENVIO = '';
-  var form = document.getElementById('envio'), st = document.getElementById('f-status');
-  function val(id){ return document.getElementById(id).value.trim(); }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    st.className = 'status';
-    var logado = !!(sb && eu);
-    var nome = logado ? '' : val('f-nome'), cat = val('f-cat'), titulo = val('f-titulo'), texto = val('f-texto');
-    if((!logado && !nome) || !titulo || !texto){ st.className = 'status erro'; st.textContent = 'Sinal incompleto. Preencha ' + (logado ? 'título e relato.' : 'apelido, título e relato.'); return; }
-    if(!document.getElementById('f-ok').checked){ st.className = 'status erro'; st.textContent = 'Marque a confirmação de que o texto é ficção e é seu.'; return; }
-    if(logado){ enviarRelato(cat, titulo, texto); return; }
-    var corpo = 'Apelido: ' + nome + '\nCategoria: ' + cat + '\nTítulo: ' + titulo + '\n\n' + texto;
-    if(EMAIL_ENVIO){
-      location.href = 'mailto:' + EMAIL_ENVIO + '?subject=' + encodeURIComponent('[Sinal Fantasma] ' + titulo) + '&body=' + encodeURIComponent(corpo);
-      st.textContent = 'Abrindo seu e-mail. É só apertar enviar.';
-    } else if(navigator.clipboard){
-      navigator.clipboard.writeText(corpo).then(function(){
-        st.textContent = 'Relato copiado. Cole e mande para os ADMs.';
-      }, function(){ st.className = 'status erro'; st.textContent = 'Não deu pra copiar. Selecione o texto e copie na mão.'; });
-    } else {
-      st.className = 'status erro'; st.textContent = 'Não deu pra copiar. Selecione o texto e copie na mão.';
-    }
-  });
-
   /* Painel do desenvolvedor
      Abre com #dev no fim do endereço (ex.: seusite.github.io/repo/#dev) ou Ctrl+Shift+D.
      Ele não muda o site sozinho: gera um index.html novo para você subir no GitHub. */
@@ -12548,11 +12409,9 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
     Array.prototype.forEach.call(document.querySelectorAll('.tape'), function(t){
       opt(g2, 'fita:' + t.id, t.querySelector('.label b').textContent + ': ' + t.querySelector('h3').textContent);
     });
-    var g3 = document.createElement('optgroup'); g3.label = 'Comunidade';
-    opt(g3, 'mural:mural', 'Novo post no mural');
     var g4 = document.createElement('optgroup'); g4.label = 'TV do sintonizador';
     opt(g4, 'tvlocal:x', 'Vídeo do YouTube num canal');
-    alvo.appendChild(g1); if(g2.children.length) alvo.appendChild(g2); alvo.appendChild(g3); alvo.appendChild(g4);
+    alvo.appendChild(g1); if(g2.children.length) alvo.appendChild(g2); alvo.appendChild(g4);
   }
   function abrirDev(){
     if(!work) work = new DOMParser().parseFromString('<!DOCTYPE html>\n' + SNAP, 'text/html');
@@ -12662,493 +12521,13 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
     devMsg('index.html baixado. Suba ele no GitHub no lugar do antigo.');
   });
-  /* =====================================================================
-     CONTAS, PATENTES, RELATOS, DENÚNCIAS, RÁDIO E TV (Supabase)
-     Cole aqui os dados do seu projeto (botão Connect no topo do painel do
-     Supabase, ou Project Settings > API Keys).
-     Use a chave PUBLISHABLE (começa com sb_publishable_). Ela pode ficar no
-     site: quem protege os dados são as regras do arquivo supabase.sql.
-     NUNCA cole aqui a chave secret (sb_secret_). */
-  var SUPABASE_URL = 'https://clvkssiwkaiqwamilliv.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_W5az8q3j3l86bGhL4khlQA_5M-5gFyZ';
-
-  var sb = null;
-  try { if(SUPABASE_URL && SUPABASE_KEY && window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e){ sb = null; }
-  var eu = null, perfil = null;
-  var PAT = { membro: 'MEMBRO', veterano: 'VETERANO', adm: 'ADM', dev: 'DESENVOLVEDOR' };
-  var MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
-  var VOLTA = location.origin + location.pathname;
-  var AVA_PADRAO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#141815"/><circle cx="20" cy="15" r="7" fill="#2f3a33"/><rect x="8" y="25" width="24" height="13" rx="6" fill="#2f3a33"/></svg>');
-
+  /* ---------- TV do sintonizador: vídeos por canal (colocados pelo painel dev) ---------- */
   function q(id){ return document.getElementById(id); }
   function mk(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
-  function botao(t, cls, fn){ var b = mk('button', cls, t); b.type = 'button'; b.addEventListener('click', fn); return b; }
-  function aviso(id, t, erro){ var e = q(id); if(!e) return; e.className = 'st' + (erro ? ' erro' : ''); e.textContent = t || ''; }
-  function selo(p, ban){ return ban ? mk('span', 'pat pat-ban', 'BANIDO') : mk('span', 'pat pat-' + (PAT[p] ? p : 'membro'), PAT[p] || 'MEMBRO'); }
-  function souAdm(){ return !!perfil && !perfil.banido && (perfil.patente === 'adm' || perfil.patente === 'dev'); }
-  function souDev(){ return !!perfil && perfil.patente === 'dev'; }
-  function dataCurta(iso){ var d = new Date(iso); return MESES[d.getMonth()] + ' ' + d.getFullYear(); }
-  function paragrafos(alvo, texto){ (texto || '').split(/\n\s*\n/).forEach(function(par){ if(par.trim()) alvo.appendChild(mk('p', '', par.trim())); }); }
-  function erroMeu(t){ var e = new Error(t); e.pronta = t; return e; }
-  function traduz(err){
-    if(err && err.pronta) return err.pronta;
-    var m = (err && err.message) || String(err || '');
-    if(/Invalid login credentials/i.test(m)) return 'E-mail ou senha errados.';
-    if(/already registered|already exists/i.test(m)) return 'Esse e-mail já tem conta. Tente entrar.';
-    if(/Email not confirmed/i.test(m)) return 'Confirme seu e-mail primeiro. O link está na sua caixa de entrada.';
-    if(/Password should be at least/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
-    if(/rate limit|too many/i.test(m)) return 'Muitas tentativas. Espere um pouco e tente de novo.';
-    if(/denuncias/i.test(m) && /duplicate/i.test(m)) return 'Você já denunciou esse relato.';
-    if(/duplicate key|apelido_key/i.test(m)) return 'Esse apelido já está em uso. Escolha outro.';
-    if(/row-level security|permission denied|Sem permissão/i.test(m)) return 'Sem permissão pra fazer isso.';
-    if(/exceeded the maximum allowed size|Payload too large/i.test(m)) return 'O arquivo é grande demais.';
-    if(/mime type/i.test(m)) return 'Esse tipo de arquivo não é aceito.';
-    if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Sem conexão com o servidor. Tente de novo.';
-    return m;
-  }
-  function abrir(d){ if(typeof d.showModal === 'function'){ if(!d.open) d.showModal(); } else d.setAttribute('open', ''); }
-  function fechar(d){ if(!d) return; if(typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-fechar]'), function(b){
-    b.addEventListener('click', function(){ fechar(b.closest('dialog')); });
-  });
-
-  /* Diminui a imagem antes de enviar (economiza espaço no Supabase) */
-  function comprimir(file, max){
-    return new Promise(function(ok, falha){
-      var r = new FileReader();
-      r.onerror = function(){ falha(erroMeu('Não deu pra ler o arquivo.')); };
-      r.onload = function(){
-        var im = new Image();
-        im.onerror = function(){ falha(erroMeu('Essa imagem não abriu. Tente JPG ou PNG.')); };
-        im.onload = function(){
-          var w = Math.min(max, im.naturalWidth), h = Math.round(im.naturalHeight * w / im.naturalWidth);
-          var c = document.createElement('canvas'); c.width = w; c.height = h;
-          var cx = c.getContext('2d'); cx.fillStyle = '#000'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
-          c.toBlob(function(b){ if(b) ok(b); else falha(erroMeu('Não deu pra converter a imagem.')); }, 'image/jpeg', 0.85);
-        };
-        im.src = r.result;
-      };
-      r.readAsDataURL(file);
-    });
-  }
-  async function subir(bucket, caminho, arquivo, tipo){
-    var r = await sb.storage.from(bucket).upload(caminho, arquivo, { contentType: tipo || arquivo.type, upsert: false });
-    if(r.error) throw r.error;
-    return sb.storage.from(bucket).getPublicUrl(caminho).data.publicUrl;
-  }
-  function caminhoDaUrl(url, bucket){ var i = url.indexOf('/' + bucket + '/'); return i < 0 ? '' : decodeURIComponent(url.slice(i + bucket.length + 2)); }
-  function extensao(nome, padrao){ var e = (nome.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, ''); return e && e.length <= 5 ? e : padrao; }
-
-  /* ---------- Janela da conta ---------- */
-  var dlgConta = q('contaDlg');
-  function verConta(v){ ['v-off', 'v-login', 'v-perfil', 'v-senha'].forEach(function(id){ q(id).hidden = id !== v; }); }
-  function abrirConta(){
-    if(!sb) verConta('v-off');
-    else if(eu){ verConta('v-perfil'); preencherPerfil(); carregarMeus(); }
-    else verConta('v-login');
-    abrir(dlgConta);
-  }
-  q('contaBtn').addEventListener('click', abrirConta);
-
-  var modo = 'entrar';
-  function setModo(m){
-    modo = m;
-    q('m-entrar').setAttribute('aria-pressed', String(m === 'entrar'));
-    q('m-criar').setAttribute('aria-pressed', String(m === 'criar'));
-    q('l-enviar').textContent = m === 'entrar' ? 'ENTRAR' : 'CRIAR CONTA';
-    q('l-regras').hidden = m !== 'criar';
-    q('l-esqueci').hidden = m !== 'entrar';
-    q('l-senha').setAttribute('autocomplete', m === 'entrar' ? 'current-password' : 'new-password');
-    aviso('l-st', '');
-  }
-  q('m-entrar').addEventListener('click', function(){ setModo('entrar'); });
-  q('m-criar').addEventListener('click', function(){ setModo('criar'); });
-
-  q('l-form').addEventListener('submit', async function(e){
-    e.preventDefault(); if(!sb) return;
-    var email = q('l-email').value.trim(), senha = q('l-senha').value, btn = q('l-enviar');
-    if(!email || senha.length < 6){ aviso('l-st', 'Preencha o e-mail e uma senha de pelo menos 6 caracteres.', true); return; }
-    if(modo === 'criar' && !q('l-aceito').checked){ aviso('l-st', 'Você precisa aceitar as regras para criar a conta.', true); return; }
-    btn.disabled = true; aviso('l-st', modo === 'entrar' ? 'Entrando...' : 'Criando conta...');
-    try {
-      if(modo === 'entrar'){
-        var r = await sb.auth.signInWithPassword({ email: email, password: senha });
-        if(r.error) throw r.error;
-      } else {
-        var r2 = await sb.auth.signUp({ email: email, password: senha, options: { emailRedirectTo: VOLTA } });
-        if(r2.error) throw r2.error;
-        if(!(r2.data && r2.data.session)) aviso('l-st', 'Conta criada! Abra o link que mandamos pro seu e-mail para confirmar e depois entre aqui.');
-      }
-    } catch(err){ aviso('l-st', traduz(err), true); }
-    btn.disabled = false;
-  });
-  q('l-google').addEventListener('click', async function(){
-    if(!sb) return;
-    var r = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: VOLTA } });
-    if(r.error) aviso('l-st', traduz(r.error), true);
-  });
-  q('l-esqueci').addEventListener('click', async function(){
-    if(!sb) return;
-    var email = q('l-email').value.trim();
-    if(!email){ aviso('l-st', 'Escreva seu e-mail no campo acima e clique de novo.', true); return; }
-    var r = await sb.auth.resetPasswordForEmail(email, { redirectTo: VOLTA });
-    if(r.error) aviso('l-st', traduz(r.error), true);
-    else aviso('l-st', 'Se esse e-mail tiver conta, chega um link pra criar uma senha nova.');
-  });
-  q('n-form').addEventListener('submit', async function(e){
-    e.preventDefault();
-    var s = q('n-senha').value;
-    if(s.length < 6){ aviso('n-st', 'A senha precisa ter pelo menos 6 caracteres.', true); return; }
-    var r = await sb.auth.updateUser({ password: s });
-    if(r.error){ aviso('n-st', traduz(r.error), true); return; }
-    aviso('n-st', 'Senha trocada.');
-    setTimeout(function(){ verConta('v-perfil'); preencherPerfil(); }, 900);
-  });
-
-  function preencherPerfil(){
-    if(!perfil) return;
-    q('p-ava').src = perfil.avatar_url || AVA_PADRAO;
-    q('p-nome').textContent = perfil.apelido ? '@' + perfil.apelido : 'SEM APELIDO';
-    var ps = q('p-pat'); ps.innerHTML = ''; ps.appendChild(selo(perfil.patente, perfil.banido));
-    q('p-apelido').value = perfil.apelido || '';
-    var travado = perfil.patente === 'dev';
-    q('p-apelido').readOnly = travado;
-    q('p-apelido').title = travado ? 'Name tag travada do Desenvolvedor' : '';
-    q('p-ban').hidden = !perfil.banido;
-    aviso('p-st', travado ? 'Sua name tag de Desenvolvedor é travada. 🔒' : (perfil.apelido ? '' : 'Escolha um apelido. É ele que aparece no mural.'));
-  }
-  q('p-form').addEventListener('submit', async function(e){
-    e.preventDefault(); if(!sb || !eu) return;
-    var ap = q('p-apelido').value.trim().replace(/^@/, '');
-    if(!/^[A-Za-z0-9_.]{3,24}$/.test(ap)){ aviso('p-st', 'O apelido precisa ter de 3 a 24 caracteres: letras, números, _ ou ponto. Sem espaço nem acento.', true); return; }
-    aviso('p-st', 'Salvando...');
-    try {
-      var dados = { apelido: ap }, f = q('p-foto').files[0];
-      if(f){ var blob = await comprimir(f, 400); dados.avatar_url = await subir('sinal', eu.id + '/avatar-' + Date.now() + '.jpg', blob, 'image/jpeg'); }
-      var r = await sb.from('perfis').update(dados).eq('id', eu.id).select('id');
-      if(r.error) throw r.error;
-      if(!r.data || !r.data.length) throw { pronta: 'Seu perfil não foi encontrado no servidor. Saia da conta e entre de novo.' };
-      q('p-foto').value = '';
-      await carregarPerfil(); preencherPerfil(); aviso('p-st', 'Perfil salvo.');
-    } catch(err){ aviso('p-st', traduz(err), true); }
-  });
-  q('p-sair').addEventListener('click', async function(){ await sb.auth.signOut(); fechar(dlgConta); });
-
-  async function carregarMeus(){
-    var ul = q('p-relatos'); ul.innerHTML = ''; if(!sb || !eu) return;
-    var r = await sb.from('relatos').select('id,titulo,status').eq('autor', eu.id).order('criado_em', { ascending: false }).limit(20);
-    if(r.error || !r.data.length){ ul.appendChild(mk('li', '', r.error ? traduz(r.error) : 'Você ainda não enviou relatos.')); return; }
-    r.data.forEach(function(x){ var li = mk('li'); li.appendChild(mk('span', '', x.titulo)); li.appendChild(mk('span', 's-' + x.status, x.status.toUpperCase())); ul.appendChild(li); });
-  }
-
-  async function carregarPerfil(){
-    if(!sb || !eu){ perfil = null; atualizarUI(); return; }
-    var r = await sb.from('perfis').select('id,apelido,avatar_url,patente,banido').eq('id', eu.id).maybeSingle();
-    if(!r.error && !r.data){
-      // conta sem perfil: pede pro servidor criar e busca de novo
-      await sb.rpc('garantir_perfil');
-      r = await sb.from('perfis').select('id,apelido,avatar_url,patente,banido').eq('id', eu.id).maybeSingle();
-    }
-    perfil = r.data || { id: eu.id, apelido: null, avatar_url: null, patente: 'membro', banido: false };
-    atualizarUI();
-  }
-
-  function atualizarUI(){
-    var b = q('contaBtn');
-    b.textContent = eu ? (perfil && perfil.apelido ? '@' + perfil.apelido : 'MINHA CONTA') : 'ENTRAR';
-    b.classList.toggle('on', !!eu);
-    var logado = !!(sb && eu);
-    q('f-nome').hidden = logado;
-    document.querySelector('label[for="f-nome"]').hidden = logado;
-    q('f-imgbox').hidden = !logado;
-    var quem = q('f-quem');
-    if(!sb) quem.textContent = 'Escreva aqui e mande para os ADMs avaliarem.';
-    else if(!eu) quem.textContent = 'Sem conta, o botão só copia o relato pra você mandar aos ADMs. Entre na sua conta para enviar direto.';
-    else if(perfil && perfil.banido) quem.textContent = 'Sua conta está banida e não pode enviar relatos.';
-    else if(!perfil || !perfil.apelido) quem.textContent = 'Escolha um apelido na sua conta antes de enviar.';
-    else quem.textContent = 'Enviando como @' + perfil.apelido + '. O relato entra na fila e aparece no mural quando um ADM aprovar.';
-    q('mod').hidden = !souAdm();
-    q('tvDev').hidden = !souAdm();
-    q('r-adm').hidden = !souAdm();
-    if(souAdm()) carregarModeracao();
-    renderMural(); tvListar(); radioListar();
-  }
-
-  if(sb){
-    sb.auth.onAuthStateChange(function(evento, sessao){
-      eu = sessao ? sessao.user : null;
-      if(evento === 'TOKEN_REFRESHED') return;
-      setTimeout(async function(){
-        if(evento === 'PASSWORD_RECOVERY'){ verConta('v-senha'); abrir(dlgConta); }
-        await carregarPerfil();
-        if(evento === 'SIGNED_IN' && dlgConta.open && !q('v-login').hidden){ verConta('v-perfil'); preencherPerfil(); carregarMeus(); }
-        if(evento === 'SIGNED_OUT'){ q('l-form').reset(); setModo('entrar'); if(dlgConta.open) fechar(dlgConta); }
-      }, 0);
-    });
-  }
-
-  /* ---------- Enviar relato pela conta ---------- */
-  async function enviarRelato(cat, titulo, texto){
-    var st = q('f-status');
-    function m(t, e){ st.className = 'status' + (e ? ' erro' : ''); st.textContent = t; }
-    if(!perfil || perfil.banido){ m('Sua conta está banida e não pode enviar relatos.', true); return; }
-    if(!perfil.apelido){ m('Escolha um apelido na sua conta antes de enviar.', true); abrirConta(); return; }
-    if(texto.length < 10){ m('O relato precisa ter pelo menos 10 caracteres.', true); return; }
-    var btn = q('envio').querySelector('button[type=submit]'); btn.disabled = true; m('Transmitindo...');
-    try {
-      var dados = { categoria: cat, titulo: titulo, texto: texto }, f = q('f-img').files[0];
-      if(f){ var blob = await comprimir(f, 900); dados.imagem_url = await subir('sinal', eu.id + '/relato-' + Date.now() + '.jpg', blob, 'image/jpeg'); }
-      var r = await sb.from('relatos').insert(dados);
-      if(r.error) throw r.error;
-      q('envio').reset();
-      m('Relato enviado! Ele aparece no mural assim que um ADM aprovar.');
-      if(souAdm()) carregarFila();
-    } catch(err){ m(traduz(err), true); }
-    btn.disabled = false;
-  }
-
-  /* ---------- Mural (relatos aprovados) ---------- */
-  var muralDados = [];
-  async function carregarMural(){
-    if(!sb) return;
-    var r = await sb.from('relatos').select('id,autor,categoria,titulo,texto,imagem_url,criado_em,perfis(apelido,avatar_url,patente,banido)')
-      .eq('status', 'aprovado').order('criado_em', { ascending: false }).limit(60);
-    if(!r.error){ muralDados = r.data || []; renderMural(); }
-  }
-  function renderMural(){
-    var ul = q('mural');
-    Array.prototype.forEach.call(ul.querySelectorAll('li[data-db]'), function(li){ li.remove(); });
-    var ref = ul.querySelector('li');
-    muralDados.forEach(function(x){
-      var p = x.perfis || {}, li = mk('li', 'post'); li.setAttribute('data-db', x.id);
-      var top = mk('div', 'post-top'), av = mk('img', 'ava'); av.src = p.avatar_url || AVA_PADRAO; av.alt = '';
-      top.appendChild(av); top.appendChild(mk('b', '', '@' + (p.apelido || 'anônimo'))); top.appendChild(selo(p.patente, p.banido));
-      top.appendChild(mk('span', '', x.categoria.toUpperCase())); top.appendChild(mk('span', '', dataCurta(x.criado_em)));
-      li.appendChild(top); li.appendChild(mk('h4', '', x.titulo));
-      if(x.imagem_url){ var im = mk('img'); im.src = x.imagem_url; im.alt = x.titulo; im.loading = 'lazy'; li.appendChild(im); }
-      paragrafos(li, x.texto);
-      var ac = mk('div', 'post-acoes');
-      if(eu && x.autor !== eu.id && perfil && !perfil.banido) ac.appendChild(botao('DENUNCIAR', '', function(){ abrirDenuncia(x); }));
-      if(souAdm()) ac.appendChild(botao('APAGAR', '', function(){ apagarRelato(x.id, x.titulo); }));
-      if(ac.children.length) li.appendChild(ac);
-      ul.insertBefore(li, ref);
-    });
-  }
-  async function apagarRelato(id, titulo){
-    if(!confirm('Apagar o relato "' + titulo + '"? Isso não tem volta.')) return;
-    var r = await sb.from('relatos').delete().eq('id', id);
-    if(r.error){ alert(traduz(r.error)); return; }
-    aviso('mod-st', 'Relato apagado.');
-    carregarMural(); if(souAdm()) carregarModeracao();
-  }
-
-  /* ---------- Regras e denúncias ---------- */
-  function regraTexto(n){ var li = document.querySelectorAll('#regras li')[n - 1]; return li ? li.querySelector('b').textContent : 'Regra ' + n; }
-  var denAlvo = null;
-  function abrirDenuncia(x){
-    denAlvo = x;
-    q('den-alvo').textContent = 'Relato "' + x.titulo + '", de @' + ((x.perfis && x.perfis.apelido) || 'anônimo') + '.';
-    var sel = q('den-regra'); sel.innerHTML = '';
-    Array.prototype.forEach.call(document.querySelectorAll('#regras li'), function(li, i){ var o = mk('option', '', (i + 1) + '. ' + li.querySelector('b').textContent); o.value = i + 1; sel.appendChild(o); });
-    q('den-det').value = ''; aviso('den-st', '');
-    abrir(q('denDlg'));
-  }
-  q('den-form').addEventListener('submit', async function(e){
-    e.preventDefault(); if(!sb || !eu || !denAlvo) return;
-    try {
-      var r = await sb.from('denuncias').insert({ relato_id: denAlvo.id, regra: parseInt(q('den-regra').value, 10), detalhe: q('den-det').value.trim() || null });
-      if(r.error) throw r.error;
-      aviso('den-st', 'Denúncia enviada. Os ADMs vão analisar.');
-      setTimeout(function(){ fechar(q('denDlg')); }, 1500);
-      if(souAdm()) carregarDenuncias();
-    } catch(err){ aviso('den-st', traduz(err), true); }
-  });
-
-  /* ---------- Painel de moderação (ADM e desenvolvedor) ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-aba]'), function(b){
-    b.addEventListener('click', function(){
-      var aba = b.getAttribute('data-aba');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-aba]'), function(o){ o.classList.toggle('cheio', o === b); });
-      ['fila', 'den', 'mem'].forEach(function(a){ q('aba-' + a).hidden = a !== aba; });
-      if(aba === 'mem') carregarMembros();
-    });
-  });
-  async function carregarModeracao(){
-    if(!souAdm()) return;
-    q('mod-quem').textContent = 'Você está como ' + PAT[perfil.patente] + '. Só ADM e desenvolvedor veem este painel.';
-    await Promise.all([carregarFila(), carregarDenuncias()]);
-  }
-  async function carregarFila(){
-    var box = q('aba-fila');
-    var r = await sb.from('relatos').select('id,autor,categoria,titulo,texto,imagem_url,criado_em,perfis(apelido,patente,banido)')
-      .eq('status', 'pendente').order('criado_em', { ascending: true }).limit(50);
-    box.innerHTML = '';
-    if(r.error){ box.appendChild(mk('p', 'vazio-mod', traduz(r.error))); return; }
-    q('c-fila').textContent = r.data.length ? '(' + r.data.length + ')' : '';
-    if(!r.data.length){ box.appendChild(mk('p', 'vazio-mod', 'Nenhum relato esperando aprovação.')); return; }
-    r.data.forEach(function(x){
-      var p = x.perfis || {}, it = mk('div', 'mod-item');
-      var meta = mk('div', 'meta', '@' + (p.apelido || '?') + ' · ' + x.categoria.toUpperCase() + ' · ' + dataCurta(x.criado_em) + ' '); meta.appendChild(selo(p.patente, p.banido));
-      it.appendChild(meta); it.appendChild(mk('h4', '', x.titulo));
-      if(x.imagem_url){ var im = mk('img'); im.src = x.imagem_url; im.alt = ''; it.appendChild(im); }
-      paragrafos(it, x.texto);
-      var bl = mk('div', 'bt-linha');
-      bl.appendChild(botao('APROVAR', 'bt cheio', function(){ moderar(x.id, 'aprovado'); }));
-      bl.appendChild(botao('RECUSAR', 'bt perigo', function(){ moderar(x.id, 'recusado'); }));
-      it.appendChild(bl); box.appendChild(it);
-    });
-  }
-  async function moderar(id, status){
-    var r = await sb.from('relatos').update({ status: status }).eq('id', id);
-    if(r.error){ aviso('mod-st', traduz(r.error), true); return; }
-    aviso('mod-st', status === 'aprovado' ? 'Relato aprovado e publicado no mural.' : 'Relato recusado.');
-    carregarFila(); carregarMural();
-  }
-  function possoBanir(alvoPatente){ return alvoPatente !== 'dev' && (souDev() || alvoPatente !== 'adm'); }
-  async function carregarDenuncias(){
-    var box = q('aba-den');
-    var r = await sb.from('denuncias').select('id,regra,detalhe,criado_em,quem:perfis(apelido),relatos(id,autor,titulo,texto,perfis(apelido,patente,banido))')
-      .eq('status', 'aberta').order('criado_em', { ascending: true }).limit(50);
-    box.innerHTML = '';
-    if(r.error){ box.appendChild(mk('p', 'vazio-mod', traduz(r.error))); return; }
-    q('c-den').textContent = r.data.length ? '(' + r.data.length + ')' : '';
-    if(!r.data.length){ box.appendChild(mk('p', 'vazio-mod', 'Nenhuma denúncia aberta.')); return; }
-    r.data.forEach(function(d){
-      var rel = d.relatos || {}, au = rel.perfis || {}, it = mk('div', 'mod-item');
-      it.appendChild(mk('div', 'meta', 'Denúncia de @' + ((d.quem && d.quem.apelido) || '?') + ' · ' + dataCurta(d.criado_em)));
-      it.appendChild(mk('h4', '', rel.titulo || '(relato apagado)'));
-      it.appendChild(mk('p', '', 'Regra ' + d.regra + ': ' + regraTexto(d.regra)));
-      if(d.detalhe) it.appendChild(mk('p', '', 'Detalhes: ' + d.detalhe));
-      var autor = mk('p', '', 'Autor: @' + (au.apelido || '?') + ' '); autor.appendChild(selo(au.patente, au.banido)); it.appendChild(autor);
-      if(rel.texto) it.appendChild(mk('p', 'meta', rel.texto.length > 280 ? rel.texto.slice(0, 280) + '…' : rel.texto));
-      var bl = mk('div', 'bt-linha');
-      bl.appendChild(botao('APAGAR RELATO', 'bt perigo cheio', function(){ apagarRelato(rel.id, rel.titulo); }));
-      if(rel.autor && !au.banido && possoBanir(au.patente) && rel.autor !== eu.id){
-        bl.appendChild(botao('BANIR AUTOR', 'bt perigo', async function(){
-          if(!confirm('Banir @' + (au.apelido || '?') + '? A pessoa não vai mais poder postar nem denunciar.')) return;
-          var b1 = await sb.rpc('banir', { alvo: rel.autor, banir: true });
-          if(b1.error){ aviso('mod-st', traduz(b1.error), true); return; }
-          await sb.from('denuncias').update({ status: 'resolvida' }).eq('id', d.id);
-          aviso('mod-st', '@' + (au.apelido || '?') + ' foi banido.'); carregarDenuncias(); carregarMural();
-        }));
-      }
-      bl.appendChild(botao('DESCARTAR', 'bt', async function(){
-        var u = await sb.from('denuncias').update({ status: 'descartada' }).eq('id', d.id);
-        if(u.error){ aviso('mod-st', traduz(u.error), true); return; }
-        aviso('mod-st', 'Denúncia descartada.'); carregarDenuncias();
-      }));
-      it.appendChild(bl); box.appendChild(it);
-    });
-  }
-  var buscaTimer = null;
-  q('mem-busca').addEventListener('input', function(){ clearTimeout(buscaTimer); buscaTimer = setTimeout(carregarMembros, 350); });
-  async function carregarMembros(){
-    if(!souAdm()) return;
-    var box = q('mem-lista'), termo = q('mem-busca').value.trim().replace(/[^A-Za-z0-9_.]/g, '');
-    var consulta = sb.from('perfis').select('id,apelido,avatar_url,patente,banido').order('criado_em', { ascending: false }).limit(40);
-    if(termo) consulta = consulta.ilike('apelido', '%' + termo + '%');
-    var r = await consulta;
-    box.innerHTML = '';
-    if(r.error){ box.appendChild(mk('p', 'vazio-mod', traduz(r.error))); return; }
-    if(!r.data.length){ box.appendChild(mk('p', 'vazio-mod', 'Ninguém encontrado.')); return; }
-    r.data.forEach(function(x){
-      var it = mk('div', 'mod-item'), linha = mk('div', 'membro-linha');
-      var av = mk('img', 'ava'); av.src = x.avatar_url || AVA_PADRAO; av.alt = '';
-      linha.appendChild(av); linha.appendChild(mk('span', 'nome', x.apelido ? '@' + x.apelido : '(sem apelido)')); linha.appendChild(selo(x.patente, x.banido));
-      var mexivel = x.id !== eu.id && x.patente !== 'dev' && (souDev() || x.patente !== 'adm');
-      if(mexivel){
-        var sel = mk('select'); sel.setAttribute('aria-label', 'Patente de ' + (x.apelido || 'membro'));
-        ['membro', 'veterano'].concat(souDev() ? ['adm'] : []).forEach(function(p){ var o = mk('option', '', PAT[p]); o.value = p; if(p === x.patente) o.selected = true; sel.appendChild(o); });
-        sel.addEventListener('change', async function(){
-          var rr = await sb.rpc('mudar_patente', { alvo: x.id, nova: sel.value });
-          if(rr.error){ aviso('mod-st', traduz(rr.error), true); carregarMembros(); return; }
-          aviso('mod-st', (x.apelido ? '@' + x.apelido : 'Membro') + ' agora é ' + PAT[sel.value] + '.'); carregarMembros(); carregarMural();
-        });
-        linha.appendChild(sel);
-        linha.appendChild(botao(x.banido ? 'DESBANIR' : 'BANIR', x.banido ? 'bt' : 'bt perigo', async function(){
-          if(!x.banido && !confirm('Banir ' + (x.apelido ? '@' + x.apelido : 'essa conta') + '?')) return;
-          var rb = await sb.rpc('banir', { alvo: x.id, banir: !x.banido });
-          if(rb.error){ aviso('mod-st', traduz(rb.error), true); return; }
-          aviso('mod-st', x.banido ? 'Conta desbanida.' : 'Conta banida.'); carregarMembros(); carregarMural();
-        }));
-      }
-      it.appendChild(linha); box.appendChild(it);
-    });
-  }
-
-  /* ---------- Rádio Fantasma (ADM e desenvolvedor adicionam músicas) ---------- */
-  var faixas = [], atual = -1, audio = q('r-audio'), radioCarregada = false;
-  audio.volume = 0.7;
-  q('radioBtn').addEventListener('click', function(){
-    var r = q('radio'); r.hidden = !r.hidden; q('radioBtn').classList.toggle('on', !r.hidden);
-    if(!r.hidden && !radioCarregada) carregarRadio();
-  });
-  async function carregarRadio(){
-    radioCarregada = true;
-    if(sb){ var r = await sb.from('musicas').select('id,titulo,artista,url').order('criado_em', { ascending: true }); if(!r.error) faixas = r.data || []; }
-    radioListar();
-  }
-  function radioListar(){
-    var ul = q('r-lista'); ul.innerHTML = '';
-    if(!sb){ ul.appendChild(mk('li', 'vazio-mod', 'A rádio está fora do ar. O desenvolvedor ainda precisa ligar o Supabase.')); return; }
-    if(!faixas.length){ ul.appendChild(mk('li', 'vazio-mod', radioCarregada ? 'Nenhuma música na rádio ainda.' : 'Sintonizando...')); return; }
-    faixas.forEach(function(f, i){
-      var li = mk('li', i === atual ? 'ativa' : ''), b = mk('button', 'tocar'); b.type = 'button';
-      b.appendChild(document.createTextNode(f.titulo + ' ')); if(f.artista) b.appendChild(mk('small', '', f.artista));
-      b.addEventListener('click', function(){ tocar(i); }); li.appendChild(b);
-      if(souAdm()) li.appendChild(botao('TIRAR', 'tirar', function(){ tirarMusica(f); }));
-      ul.appendChild(li);
-    });
-  }
-  function tocar(i){
-    if(!faixas.length) return;
-    atual = (i + faixas.length) % faixas.length;
-    audio.src = faixas[atual].url; audio.play().catch(function(){});
-    mostrarAgora(); radioListar();
-  }
-  function mostrarAgora(){
-    var a = q('r-agora'); a.innerHTML = '';
-    if(atual < 0 || !faixas[atual]){ a.appendChild(document.createTextNode('Nenhuma faixa tocando')); a.appendChild(mk('small', '', 'Escolha uma música abaixo')); return; }
-    a.appendChild(document.createTextNode(faixas[atual].titulo)); a.appendChild(mk('small', '', faixas[atual].artista || 'Artista desconhecido'));
-  }
-  q('r-play').addEventListener('click', function(){ if(atual < 0){ tocar(0); return; } if(audio.paused) audio.play().catch(function(){}); else audio.pause(); });
-  q('r-ant').addEventListener('click', function(){ tocar(atual - 1); });
-  q('r-prox').addEventListener('click', function(){ tocar(atual + 1); });
-  q('r-vol').addEventListener('input', function(){ audio.volume = parseFloat(this.value); });
-  audio.addEventListener('play', function(){ q('r-play').innerHTML = '&#10074;&#10074;'; q('r-play').setAttribute('aria-label', 'Pausar'); });
-  audio.addEventListener('pause', function(){ q('r-play').innerHTML = '&#9654;'; q('r-play').setAttribute('aria-label', 'Tocar'); });
-  audio.addEventListener('ended', function(){ tocar(atual + 1); });
-  q('r-add').addEventListener('click', async function(){
-    if(!souAdm()) return;
-    var t = q('r-titulo').value.trim(), ar = q('r-artista').value.trim(), f = q('r-arq').files[0], btn = this;
-    if(!t || !f){ aviso('r-st', 'Coloque o título e escolha o arquivo de áudio.', true); return; }
-    if(f.size > 20 * 1024 * 1024){ aviso('r-st', 'O arquivo passa de 20 MB.', true); return; }
-    btn.disabled = true; aviso('r-st', 'Enviando música...');
-    try {
-      var url = await subir('musica', Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + extensao(f.name, 'mp3'), f, f.type || 'audio/mpeg');
-      var r = await sb.from('musicas').insert({ titulo: t, artista: ar, url: url });
-      if(r.error) throw r.error;
-      q('r-titulo').value = ''; q('r-artista').value = ''; q('r-arq').value = '';
-      aviso('r-st', 'Música adicionada à rádio.'); carregarRadio();
-    } catch(err){ aviso('r-st', traduz(err), true); }
-    btn.disabled = false;
-  });
-  async function tirarMusica(f){
-    if(!confirm('Tirar "' + f.titulo + '" da rádio?')) return;
-    var r = await sb.from('musicas').delete().eq('id', f.id);
-    if(r.error){ aviso('r-st', traduz(r.error), true); return; }
-    var c = caminhoDaUrl(f.url, 'musica'); if(c) sb.storage.from('musica').remove([c]);
-    if(faixas[atual] && faixas[atual].id === f.id){ audio.pause(); atual = -1; mostrarAgora(); }
-    carregarRadio();
-  }
-
-  /* ---------- TV do sintonizador: vídeos por canal (só ADM e desenvolvedor colocam) ---------- */
-  var tvDb = [];
   function tvLocal(){ try { return JSON.parse(q('tvLocal').textContent || '[]'); } catch(e){ return []; } }
   function tvMontar(){
     VIDEOS = {};
     tvLocal().forEach(function(v){ VIDEOS[v.canal] = v; v.local = true; });
-    tvDb.forEach(function(v){ VIDEOS[v.canal] = v; });
     tvListar();
     q('tvVid').removeAttribute('data-k');
     show(ch);
@@ -13161,55 +12540,12 @@ I/8AU1jTXjyVYeqtzQZzKrtRTKmqjnuU5Khapm/1lRtWplIbRRRVEhRRRQAUUUUAFJS0lABRRRQB/9k=
     lista.forEach(function(c){
       var v = VIDEOS[c], li = mk('li');
       var b = mk('button', 'lnk'); b.type = 'button'; b.style.textDecoration = 'none';
-      var sp = mk('span', '', 'CH ' + pad(c)); b.appendChild(sp); b.appendChild(document.createTextNode(v.titulo || 'Vídeo sem título'));
+      b.appendChild(mk('span', '', 'CH ' + pad(c))); b.appendChild(document.createTextNode(v.titulo || 'Vídeo sem título'));
       b.addEventListener('click', function(){ show(c); q('sintonizador').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-      li.appendChild(b);
-      if(souAdm() && !v.local) li.appendChild(botao(' TIRAR DO AR', 'lnk', function(){ tirarVideo(v); }));
-      ul.appendChild(li);
+      li.appendChild(b); ul.appendChild(li);
     });
   }
-  async function carregarTv(){
-    if(!sb) return;
-    var r = await sb.from('tv_canais').select('canal,titulo,tipo,url').order('canal');
-    if(!r.error){ tvDb = r.data || []; tvMontar(); }
-  }
-  q('tv-por').addEventListener('click', async function(){
-    if(!souAdm()) return;
-    var c = parseInt(q('tv-canal').value, 10), t = q('tv-titulo').value.trim(), link = q('tv-link').value.trim(), f = q('tv-arq').files[0], btn = this;
-    if(isNaN(c) || c < 0 || c > 99){ aviso('tv-st', 'Escolha um canal de 0 a 99.', true); return; }
-    if(SIGNALS[c]){ aviso('tv-st', 'O canal ' + pad(c) + ' é de uma mensagem secreta. Escolha outro.', true); return; }
-    if(!link && !f){ aviso('tv-st', 'Cole um link do YouTube ou escolha um arquivo de vídeo.', true); return; }
-    btn.disabled = true; aviso('tv-st', 'Colocando no ar...');
-    try {
-      var dados = { canal: c, titulo: t };
-      if(f){
-        if(f.size > 50 * 1024 * 1024) throw erroMeu('O vídeo passa de 50 MB.');
-        dados.tipo = 'arquivo';
-        dados.url = await subir('tv', 'canal-' + pad(c) + '-' + Date.now() + '.' + extensao(f.name, 'mp4'), f, f.type || 'video/mp4');
-      } else {
-        var id = ytId(link); if(!id) throw erroMeu('Esse link do YouTube não parece certo.');
-        dados.tipo = 'youtube'; dados.url = id;
-      }
-      var r = await sb.from('tv_canais').upsert(dados, { onConflict: 'canal' });
-      if(r.error) throw r.error;
-      q('tv-titulo').value = ''; q('tv-link').value = ''; q('tv-arq').value = '';
-      aviso('tv-st', 'No ar no canal ' + pad(c) + '.');
-      await carregarTv(); show(c);
-    } catch(err){ aviso('tv-st', traduz(err), true); }
-    btn.disabled = false;
-  });
-  async function tirarVideo(v){
-    if(!confirm('Tirar o vídeo do canal ' + pad(v.canal) + ' do ar?')) return;
-    var r = await sb.from('tv_canais').delete().eq('canal', v.canal);
-    if(r.error){ aviso('tv-st', traduz(r.error), true); return; }
-    if(v.tipo === 'arquivo'){ var cm = caminhoDaUrl(v.url, 'tv'); if(cm) sb.storage.from('tv').remove([cm]); }
-    aviso('tv-st', 'Canal ' + pad(v.canal) + ' fora do ar.'); carregarTv();
-  }
-
-  /* ---------- Começo ---------- */
   tvMontar();
-  if(sb){ carregarMural(); carregarTv(); }
-  atualizarUI();
 })();
 </script>
 </body>
