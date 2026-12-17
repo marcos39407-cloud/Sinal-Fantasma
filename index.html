@@ -5452,14 +5452,8 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
         pctEl = document.getElementById('ld-pct'), msgEl = document.getElementById('ld-msg');
     var DURACAO = 4000;
     var MSGS = ['SINTONIZANDO 476 MHz...', 'RECUPERANDO GRAVAÇÕES...', 'AJUSTANDO O TRACKING...', 'NÃO DESLIGUE A TELA...', 'SINAL ENCONTRADO.'];
-    var ligado = true, cv = document.getElementById('noiseLoad'), cx = cv.getContext('2d'), img = cx.createImageData(cv.width, cv.height);
-    function chiado(){
-      var d = img.data;
-      for(var i = 0; i < d.length; i += 4){ var v = (Math.random() * 255) | 0; d[i] = d[i+1] = v; d[i+2] = Math.min(255, v + 8); d[i+3] = 255; }
-      cx.putImageData(img, 0, 0);
-    }
-    chiado();
-    if(!reduce){ (function loop(){ if(!ligado) return; chiado(); setTimeout(loop, 70); })(); }
+    var ligado = true;
+    makeNoise(document.getElementById('noiseLoad'), function(){ return 1; });
     try { btn.focus({ preventScroll: true }); } catch(e){}
     btn.addEventListener('click', function(){
       btn.hidden = true; carga.hidden = false;
@@ -5491,29 +5485,37 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
   tick();
   if(!reduce) setInterval(tick, 1000);
 
-  /* Chiado */
+  /* Chiado de TV fora do ar
+     Sempre se mexe. Para quem ativou "reduzir movimento" no aparelho, ele só fica mais lento. */
   function makeNoise(canvas, getIntensity){
     var ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
-    var img = ctx.createImageData(w, h), d = img.data, band = 0, visible = true;
+    var img = ctx.createImageData(w, h), d = img.data, band = 0, visible = true, rasgo = 0, rasgoY = 0, rasgoH = 0;
     function frame(){
-      var k = getIntensity(), i, y, x, v, add;
-      band = (band + 2) % (h + 40);
-      for(y=0; y<h; y++){
-        add = Math.abs(y - band) < 8 ? 38 : 0;
-        for(x=0; x<w; x++){
-          i = (y*w + x) * 4;
-          v = (Math.random()*255*k + add) | 0;
+      var k = getIntensity(), brilho = 0.85 + Math.random() * 0.3, i, y, x, v, add, dist, rasgado, liso = 0;
+      band = (band + 3) % (h + 60);
+      if(rasgo <= 0 && Math.random() < 0.06){ rasgo = 2 + (Math.random() * 4 | 0); rasgoY = Math.random() * h | 0; rasgoH = 2 + (Math.random() * 6 | 0); }
+      for(y = 0; y < h; y++){
+        dist = Math.abs(y - band);
+        add = dist < 12 ? (12 - dist) * 5 : 0;
+        rasgado = rasgo > 0 && y >= rasgoY && y < rasgoY + rasgoH;
+        for(x = 0; x < w; x++){
+          i = (y * w + x) * 4;
+          if(rasgado){ if(x % 7 === 0) liso = (120 + Math.random() * 135) | 0; v = liso; }
+          else { v = (Math.random() * 255 * k * brilho + add) | 0; if(v > 255) v = 255; }
           d[i] = v; d[i+1] = v; d[i+2] = Math.min(255, v + 6); d[i+3] = 255;
         }
       }
+      if(rasgo > 0) rasgo--;
       ctx.putImageData(img, 0, 0);
     }
     frame();
-    if(reduce) return frame;
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(e){ visible = e[0].isIntersecting; }).observe(canvas);
     }
-    setInterval(function(){ if(visible && !document.hidden) frame(); }, 75);
+    var tempo = setInterval(function(){
+      if(!canvas.isConnected){ clearInterval(tempo); return; }
+      if(visible && !document.hidden) frame();
+    }, reduce ? 140 : 70);
     return frame;
   }
   makeNoise(document.getElementById('noiseHero'), function(){ return 0.9; });
