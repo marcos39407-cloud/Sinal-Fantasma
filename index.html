@@ -91,10 +91,11 @@ html.carregando,html.carregando body{overflow:hidden}
 .osd nav a:hover{color:var(--osd);opacity:1}
 .osd .date{color:var(--dim)}
 @keyframes blink{50%{opacity:0}}
-.osd .play,.osd span{white-space:nowrap}
-@media (max-width:1180px){.osd .date{display:none}}
+.osd .play,.osd span,.osd nav a{white-space:nowrap}
+.osd nav{gap:16px}
+@media (max-width:1640px){.osd .date,.osd .sp,.osd #tc,.osd .rec{display:none}}
 .osd #radioBtn{margin-left:4px}
-@media (max-width:760px){
+@media (max-width:1240px){
   .osd .date,.osd .sp,.osd #tc,.osd .rec{display:none}
   .osd{flex-wrap:wrap;gap:8px 10px;font-size:1.25rem}
   .osd #radioBtn{margin-left:auto}
@@ -111,10 +112,12 @@ html.carregando,html.carregando body{overflow:hidden}
   <span id="tc">00:00:00</span>
   <span class="rec" aria-hidden="true">&#9679;</span>
   <span class="date">DEZ 16 1993</span>
-  <nav aria-label="Seções">
-    <a href="#categorias">CATEGORIAS</a>
-    <a href="#comunidade">COMUNIDADE</a>
-    <a href="#sintonizador">SINTONIZADOR</a>
+  <nav aria-label="Áreas do site">
+    <a href="#" data-area="">INÍCIO</a>
+    <a href="#analog-horror" data-area="analog-horror">ANALOG HORROR</a>
+    <a href="#creepypasta" data-area="creepypasta">CREEPYPASTA</a>
+    <a href="#comunidade" data-area="comunidade">COMUNIDADE</a>
+    <a href="#sintonizador" data-area="sintonizador">SINTONIZADOR</a>
   </nav>
   <button type="button" class="osd-btn" id="radioBtn" aria-label="Rádio Fantasma" title="Rádio Fantasma">&#9835;</button>
   <button type="button" class="osd-btn" id="contaBtn">ENTRAR</button>
@@ -346,7 +349,7 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
   <p class="kicker">ARQUIVO DE TRANSMISSÕES PERDIDAS</p>
   <h1 class="logo" id="titulo" data-text="Sinal Fantasma">Sinal Fantasma</h1>
   <p class="lead">Fitas que ninguém devolveu, avisos que nunca saíram do ar e histórias que alguém jurou ter vivido. Analog horror e creepypasta em português. <em>Se a imagem falhar, não ajuste a antena.</em></p>
-  <a class="cta" href="#categorias">ENTRAR NO ARQUIVO</a>
+  <a class="cta" href="#categorias">ESCOLHER UMA ÁREA</a>
   <p class="warn">Todo o conteúdo deste site é ficção original. Nenhuma fita aqui existe. Provavelmente.</p>
 </section>
 
@@ -355,9 +358,6 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
 .cats{padding:56px max(16px,5vw);border-bottom:1px solid var(--line)}
 .cats-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
 .cats-head h2{font-family:var(--disp);font-size:clamp(2rem,5vw,3rem);line-height:1;text-transform:uppercase;letter-spacing:.04em}
-.cat-all{font-family:var(--disp);font-size:1.3rem;letter-spacing:.08em;background:transparent;color:var(--dim);border:1px solid var(--line);padding:8px 14px;cursor:pointer}
-.cat-all:hover{color:var(--osd);border-color:var(--osd)}
-.cat-all[aria-pressed="true"]{color:var(--bg);background:var(--osd);border-color:var(--osd)}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .cat{text-align:left;display:flex;flex-direction:column;gap:6px;padding:20px;background:#0b0e0c;color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--line);font-family:var(--body);font-size:.95rem;line-height:1.5;cursor:pointer}
 .cat:hover{background:#101512}
@@ -367,27 +367,46 @@ dialog.caixa::backdrop{background:rgba(0,0,0,.7)}
 .cat[aria-pressed="true"]{border-top-color:var(--red);background:#111613}
 .cat[aria-pressed="true"] .code{color:var(--red)}
 .sec[hidden]{display:none}
+.cat:hover .code{color:var(--red)}
+.cat:hover{border-top-color:var(--red)}
+.voltar-bar{position:sticky;top:48px;z-index:30;display:flex;align-items:center;gap:16px;padding:12px max(16px,5vw);background:rgba(7,9,8,.94);border-bottom:1px solid var(--line);font-family:var(--disp);font-size:1.35rem;letter-spacing:.08em}
+.voltar-bar a{color:var(--osd);text-decoration:none}
+.voltar-bar a:hover{color:var(--ink)}
+.voltar-bar span{color:var(--dim)}
+.osd nav a[aria-current="page"]{color:var(--osd);opacity:1}
+@media (max-width:1240px){.voltar-bar{top:76px}}
+@media (max-width:520px){.voltar-bar .vb-longo{display:none}}
+.voltar-bar span{white-space:nowrap}
+.voltar-bar a span{color:inherit}
 </style>
+<div class="voltar-bar" id="voltarBar" hidden>
+  <a href="#">&#9664; <span class="vb-longo">VOLTAR AO </span>INÍCIO</a>
+  <span id="voltarNome"></span>
+</div>
 <section class="cats" id="categorias" aria-labelledby="h-cats">
   <div class="cats-head">
-    <h2 id="h-cats">Categorias</h2>
-    <button type="button" class="cat-all" data-filter="todas" aria-pressed="true">VER TUDO</button>
+    <h2 id="h-cats">Escolha uma área</h2>
   </div>
   <div class="cat-grid">
-    <button type="button" class="cat" data-filter="analog-horror" aria-pressed="false">
+    <button type="button" class="cat" data-filter="analog-horror">
       <span class="code">CAT. A · 16 FICHAS</span>
       <span class="name">Analog horror</span>
       <span class="desc">Fichas das séries de fitas VHS e transmissões que nunca deveriam ter ido ao ar.</span>
     </button>
-    <button type="button" class="cat" data-filter="creepypasta" aria-pressed="false">
+    <button type="button" class="cat" data-filter="creepypasta">
       <span class="code">CAT. B · 17 FICHAS</span>
       <span class="name">Creepypasta</span>
       <span class="desc">Fichas das lendas mais famosas da internet, com a história de cada uma.</span>
     </button>
-    <button type="button" class="cat" data-filter="comunidade" aria-pressed="false">
+    <button type="button" class="cat" data-filter="comunidade">
       <span class="code">CAT. C · FREQUÊNCIA ABERTA</span>
       <span class="name">Comunidade</span>
       <span class="desc">Relatos enviados por quem assiste. Mande o seu.</span>
+    </button>
+    <button type="button" class="cat" data-filter="sintonizador">
+      <span class="code">CAT. D · CANAIS 00–99</span>
+      <span class="name">Sintonizador</span>
+      <span class="desc">Gire o botão da TV e procure os canais com sinal. Alguns têm vídeo.</span>
     </button>
   </div>
 </section>
@@ -6072,7 +6091,7 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
 .log li span{font-family:var(--disp);font-size:1.2rem;color:var(--red);margin-right:10px}
 .log .none{color:var(--dim);font-style:italic}
 </style>
-<section class="sec" id="sintonizador" aria-labelledby="h-tune">
+<section class="sec" id="sintonizador" data-cat="sintonizador" aria-labelledby="h-tune">
   <div class="sec-head">
     <span class="no">CANAIS 00–99</span>
     <h2 id="h-tune">Sintonizador</h2>
@@ -6391,28 +6410,37 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
   document.getElementById('next').addEventListener('click', function(){ show(ch+1); });
   show(7);
 
-  /* Categorias */
-  var catSections = Array.prototype.slice.call(document.querySelectorAll('.sec[data-cat]'));
-  var catBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-  var CAT_IDS = { 'analog-horror':'fitas', 'creepypasta':'historias', 'comunidade':'comunidade' };
-  function setCat(c, scroll){
-    if(!CAT_IDS[c]) c = 'todas';
-    catSections.forEach(function(s){ s.hidden = (c !== 'todas' && s.getAttribute('data-cat') !== c); });
-    catBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter') === c ? 'true' : 'false'); });
-    if(scroll && c !== 'todas'){
-      document.getElementById(CAT_IDS[c]).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
-    }
+  /* Áreas separadas: o início mostra só o logo e os cartões.
+     Cada área (analog horror, creepypasta, comunidade, sintonizador) abre sozinha. */
+  var hero = document.querySelector('.hero'), catsSec = document.getElementById('categorias'),
+      voltarBar = document.getElementById('voltarBar'), voltarNome = document.getElementById('voltarNome');
+  var areaSecs = Array.prototype.slice.call(document.querySelectorAll('.sec[data-cat]'));
+  var NOMES = { 'analog-horror': 'ANALOG HORROR', 'creepypasta': 'CREEPYPASTA', 'comunidade': 'COMUNIDADE', 'sintonizador': 'SINTONIZADOR' };
+  /* Descobre a área a partir do endereço (#analog-horror, #fitas, #regras...) */
+  function areaDoHash(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if(!id || id === 'dev' || id === 'categorias' || /=/.test(id)) return { area: '', alvo: id === 'categorias' ? catsSec : null };
+    if(NOMES[id]) return { area: id, alvo: null };
+    var el = document.getElementById(id), sec = el && el.closest ? el.closest('.sec[data-cat]') : null;
+    if(sec) return { area: sec.getAttribute('data-cat'), alvo: el === sec ? null : el };
+    return { area: '', alvo: null };
   }
-  catBtns.forEach(function(b){
-    b.addEventListener('click', function(){ setCat(b.getAttribute('data-filter'), true); });
+  function mostrarArea(){
+    var r = areaDoHash(), a = r.area;
+    hero.hidden = !!a; catsSec.hidden = !!a; voltarBar.hidden = !a;
+    voltarNome.textContent = a ? '· ' + NOMES[a] : '';
+    areaSecs.forEach(function(sec){ sec.hidden = sec.getAttribute('data-cat') !== a; });
+    Array.prototype.forEach.call(document.querySelectorAll('.osd nav a[data-area]'), function(l){
+      if(l.getAttribute('data-area') === a) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+    });
+    if(r.alvo) r.alvo.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function(b){
+    b.addEventListener('click', function(){ location.hash = b.getAttribute('data-filter'); });
   });
-  /* Se alguém abrir um link para uma seção escondida (ex.: #fitas), mostra a categoria dela */
-  function fromHash(){
-    var id = location.hash.slice(1), el = id && document.getElementById(id);
-    if(el && el.hidden && el.getAttribute('data-cat')){ setCat(el.getAttribute('data-cat'), false); el.scrollIntoView(); }
-  }
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
+  window.addEventListener('hashchange', mostrarArea);
+  mostrarArea();
 
   /* Envio de relatos da comunidade
      Coloque aqui o e-mail que vai receber os relatos. Se deixar vazio,
