@@ -44,8 +44,8 @@ Faça isso uma vez só. Enquanto não fizer, o site funciona normal, mas o botã
 |---|---|---|
 | Membro | Automática para quem cria conta | Postar relatos (vão para a fila), denunciar |
 | Veterano | ADM ou desenvolvedor | O mesmo que membro, com o selo de veterano |
-| ADM | Só o desenvolvedor | Aprovar relatos, ver denúncias, apagar posts, dar veterano, banir membros e veteranos, colocar músicas na rádio |
-| Desenvolvedor | Só pelo SQL | Tudo do ADM, mais dar ADM, banir ADMs e controlar a TV |
+| ADM | Só o desenvolvedor | Aprovar relatos, ver denúncias, apagar posts, dar veterano, banir membros e veteranos, colocar músicas na rádio e vídeos na TV |
+| Desenvolvedor | Só pelo SQL | Tudo do ADM, mais dar ADM e banir ADMs |
 
 As patentes são mudadas no **Painel de moderação** (aba Membros e patentes), que aparece no fim da Comunidade para ADM e desenvolvedor.
 
@@ -59,7 +59,7 @@ O botão ♪ no topo abre a rádio. Qualquer visitante ouve. ADM e desenvolvedor
 
 ## TV do sintonizador
 
-O desenvolvedor vê o **Controle da TV** ao lado do sintonizador. Lá ele escolhe um canal, cola um link do YouTube ou envia um vídeo (até 50 MB) e aperta COLOCAR NO AR. Quem sintonizar aquele canal vê o vídeo. Os canais com vídeo aparecem na lista "Canais com vídeo". Os canais 00, 13, 27, 47, 66 e 99 são das mensagens secretas e não recebem vídeo.
+ADM e desenvolvedor veem o **Controle da TV** ao lado do sintonizador. Membros, veteranos e visitantes não veem e não conseguem colocar vídeos (o Supabase bloqueia, mesmo que alguém tente pelo código). Lá ele escolhe um canal, cola um link do YouTube ou envia um vídeo (até 50 MB) e aperta COLOCAR NO AR. Quem sintonizar aquele canal vê o vídeo. Os canais com vídeo aparecem na lista "Canais com vídeo". Os canais 00, 13, 27, 47, 66 e 99 são das mensagens secretas e não recebem vídeo.
 
 ## Painel do desenvolvedor (sem servidor)
 

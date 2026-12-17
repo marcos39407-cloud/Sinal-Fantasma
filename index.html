@@ -5340,7 +5340,7 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
         <ul class="log" id="tvLista"></ul>
       </div>
       <div class="tv-dev" id="tvDev" hidden>
-        <h4>CONTROLE DA TV · DESENVOLVEDOR</h4>
+        <h4>CONTROLE DA TV · ADM E DESENVOLVEDOR</h4>
         <label for="tv-canal">CANAL (00 A 99)</label>
         <input type="number" id="tv-canal" min="0" max="99" inputmode="numeric">
         <label for="tv-titulo">TÍTULO</label>
@@ -6011,7 +6011,7 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
     else if(!perfil || !perfil.apelido) quem.textContent = 'Escolha um apelido na sua conta antes de enviar.';
     else quem.textContent = 'Enviando como @' + perfil.apelido + '. O relato entra na fila e aparece no mural quando um ADM aprovar.';
     q('mod').hidden = !souAdm();
-    q('tvDev').hidden = !souDev();
+    q('tvDev').hidden = !souAdm();
     q('r-adm').hidden = !souAdm();
     if(souAdm()) carregarModeracao();
     renderMural(); tvListar(); radioListar();
@@ -6285,7 +6285,7 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
     carregarRadio();
   }
 
-  /* ---------- TV do sintonizador: vídeos por canal (só o desenvolvedor coloca) ---------- */
+  /* ---------- TV do sintonizador: vídeos por canal (só ADM e desenvolvedor colocam) ---------- */
   var tvDb = [];
   function tvLocal(){ try { return JSON.parse(q('tvLocal').textContent || '[]'); } catch(e){ return []; } }
   function tvMontar(){
@@ -6307,7 +6307,7 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
       var sp = mk('span', '', 'CH ' + pad(c)); b.appendChild(sp); b.appendChild(document.createTextNode(v.titulo || 'Vídeo sem título'));
       b.addEventListener('click', function(){ show(c); q('sintonizador').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
       li.appendChild(b);
-      if(souDev() && !v.local) li.appendChild(botao(' TIRAR DO AR', 'lnk', function(){ tirarVideo(v); }));
+      if(souAdm() && !v.local) li.appendChild(botao(' TIRAR DO AR', 'lnk', function(){ tirarVideo(v); }));
       ul.appendChild(li);
     });
   }
@@ -6317,7 +6317,7 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
     if(!r.error){ tvDb = r.data || []; tvMontar(); }
   }
   q('tv-por').addEventListener('click', async function(){
-    if(!souDev()) return;
+    if(!souAdm()) return;
     var c = parseInt(q('tv-canal').value, 10), t = q('tv-titulo').value.trim(), link = q('tv-link').value.trim(), f = q('tv-arq').files[0], btn = this;
     if(isNaN(c) || c < 0 || c > 99){ aviso('tv-st', 'Escolha um canal de 0 a 99.', true); return; }
     if(SIGNALS[c]){ aviso('tv-st', 'O canal ' + pad(c) + ' é de uma mensagem secreta. Escolha outro.', true); return; }

@@ -184,7 +184,7 @@ drop policy if exists "denuncias: apagar" on public.denuncias;
 create policy "denuncias: apagar" on public.denuncias
   for delete to authenticated using (public.sou_adm());
 
--- ---------- TV DO SINTONIZADOR (só o desenvolvedor mexe) ----------
+-- ---------- TV DO SINTONIZADOR (só ADM e desenvolvedor mexem) ----------
 create table if not exists public.tv_canais (
   canal      int primary key check (canal between 0 and 99),
   titulo     text not null default '' check (char_length(titulo) <= 80),
@@ -197,14 +197,17 @@ alter table public.tv_canais enable row level security;
 drop policy if exists "tv: todos veem" on public.tv_canais;
 create policy "tv: todos veem" on public.tv_canais for select using (true);
 drop policy if exists "tv: dev coloca" on public.tv_canais;
-create policy "tv: dev coloca" on public.tv_canais
-  for insert to authenticated with check (public.sou_dev());
 drop policy if exists "tv: dev troca" on public.tv_canais;
-create policy "tv: dev troca" on public.tv_canais
-  for update to authenticated using (public.sou_dev()) with check (public.sou_dev());
 drop policy if exists "tv: dev tira" on public.tv_canais;
-create policy "tv: dev tira" on public.tv_canais
-  for delete to authenticated using (public.sou_dev());
+drop policy if exists "tv: adm coloca" on public.tv_canais;
+create policy "tv: adm coloca" on public.tv_canais
+  for insert to authenticated with check (public.sou_adm() and not public.estou_banido());
+drop policy if exists "tv: adm troca" on public.tv_canais;
+create policy "tv: adm troca" on public.tv_canais
+  for update to authenticated using (public.sou_adm() and not public.estou_banido()) with check (public.sou_adm() and not public.estou_banido());
+drop policy if exists "tv: adm tira" on public.tv_canais;
+create policy "tv: adm tira" on public.tv_canais
+  for delete to authenticated using (public.sou_adm() and not public.estou_banido());
 
 -- ---------- RÁDIO (músicas: ADM e desenvolvedor adicionam) ----------
 create table if not exists public.musicas (
@@ -230,7 +233,7 @@ create policy "musicas: adm tira" on public.musicas
 
 -- ---------- ARQUIVOS (fotos, vídeos e músicas) ----------
 -- "sinal": fotos de perfil e imagens dos relatos (até 2 MB)
--- "tv": vídeos da TV (até 50 MB, só o desenvolvedor envia)
+-- "tv": vídeos da TV (até 50 MB, só ADM e desenvolvedor enviam)
 -- "musica": músicas da rádio (até 20 MB, ADM e desenvolvedor enviam)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('sinal', 'sinal', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
@@ -253,11 +256,13 @@ create policy "sinal: apagar" on storage.objects
   using (bucket_id = 'sinal' and ((storage.foldername(name))[1] = auth.uid()::text or public.sou_adm()));
 
 drop policy if exists "tv: dev envia video" on storage.objects;
-create policy "tv: dev envia video" on storage.objects
-  for insert to authenticated with check (bucket_id = 'tv' and public.sou_dev());
 drop policy if exists "tv: dev apaga video" on storage.objects;
-create policy "tv: dev apaga video" on storage.objects
-  for delete to authenticated using (bucket_id = 'tv' and public.sou_dev());
+drop policy if exists "tv: adm envia video" on storage.objects;
+create policy "tv: adm envia video" on storage.objects
+  for insert to authenticated with check (bucket_id = 'tv' and public.sou_adm() and not public.estou_banido());
+drop policy if exists "tv: adm apaga video" on storage.objects;
+create policy "tv: adm apaga video" on storage.objects
+  for delete to authenticated using (bucket_id = 'tv' and public.sou_adm() and not public.estou_banido());
 
 drop policy if exists "musica: adm envia" on storage.objects;
 create policy "musica: adm envia" on storage.objects
