@@ -6767,8 +6767,9 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
     try {
       var dados = { apelido: ap }, f = q('p-foto').files[0];
       if(f){ var blob = await comprimir(f, 400); dados.avatar_url = await subir('sinal', eu.id + '/avatar-' + Date.now() + '.jpg', blob, 'image/jpeg'); }
-      var r = await sb.from('perfis').update(dados).eq('id', eu.id);
+      var r = await sb.from('perfis').update(dados).eq('id', eu.id).select('id');
       if(r.error) throw r.error;
+      if(!r.data || !r.data.length) throw { pronta: 'Seu perfil não foi encontrado no servidor. Saia da conta e entre de novo.' };
       q('p-foto').value = '';
       await carregarPerfil(); preencherPerfil(); aviso('p-st', 'Perfil salvo.');
     } catch(err){ aviso('p-st', traduz(err), true); }
@@ -6785,6 +6786,11 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
   async function carregarPerfil(){
     if(!sb || !eu){ perfil = null; atualizarUI(); return; }
     var r = await sb.from('perfis').select('id,apelido,avatar_url,patente,banido').eq('id', eu.id).maybeSingle();
+    if(!r.error && !r.data){
+      // conta sem perfil: pede pro servidor criar e busca de novo
+      await sb.rpc('garantir_perfil');
+      r = await sb.from('perfis').select('id,apelido,avatar_url,patente,banido').eq('id', eu.id).maybeSingle();
+    }
     perfil = r.data || { id: eu.id, apelido: null, avatar_url: null, patente: 'membro', banido: false };
     atualizarUI();
   }
