@@ -6753,8 +6753,11 @@ Gq7l3NQBFH8y02SL5qmWVd3yrUsgjZd2KAKX3I9y0eY1OuP9mnRxrt+agBqtu/u1LHJ5fzbqZJGv8NN8
     q('p-nome').textContent = perfil.apelido ? '@' + perfil.apelido : 'SEM APELIDO';
     var ps = q('p-pat'); ps.innerHTML = ''; ps.appendChild(selo(perfil.patente, perfil.banido));
     q('p-apelido').value = perfil.apelido || '';
+    var travado = perfil.patente === 'dev';
+    q('p-apelido').readOnly = travado;
+    q('p-apelido').title = travado ? 'Name tag travada do Desenvolvedor' : '';
     q('p-ban').hidden = !perfil.banido;
-    aviso('p-st', perfil.apelido ? '' : 'Escolha um apelido. É ele que aparece no mural.');
+    aviso('p-st', travado ? 'Sua name tag de Desenvolvedor é travada. 🔒' : (perfil.apelido ? '' : 'Escolha um apelido. É ele que aparece no mural.'));
   }
   q('p-form').addEventListener('submit', async function(e){
     e.preventDefault(); if(!sb || !eu) return;
